@@ -1,0 +1,14 @@
+Source: Reinvestment Fund. "About the Healthy Food Financing Initiative." America's Healthy Food Financing Initiative.
+URL: https://www.investinginfood.com/about-hffi/
+Retrieved: 2026-12-06. No publication date shown on the page (footer: (c) 2026 Reinvestment Fund).
+
+Quotes taken from the page:
+
+- "HFFI offers resources such as grants, loans, technical assistance services, programming, and other forms of support"
+- "was created to improve access to healthy foods in underserved areas"
+- "America's HFFI is a public-private partnership administered by Reinvestment Fund on behalf of USDA Rural Development."
+- Reinvestment Fund is "the National Fund Manager for HFFI."
+- "America's HFFI was established by the 2014 Farm Bill and reauthorized in 2018."
+- "projects that will improve access to fresh, healthy foods in underserved rural and urban areas"
+
+Note: the USDA Rural Development page for HFFI refused my download (HTTP 403), so I relied on the fund manager's page instead.

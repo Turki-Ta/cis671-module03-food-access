@@ -1,0 +1,42 @@
+
+# Food Access Research Atlas - Download the Data
+
+- Updated: 7/27/2026
+- Contact: Alana Rhone
+All data included in the Food Access Research Atlas (FARA) are aggregated into an Excel spreadsheet as well as a machine-readable CSV format for easy download. The Documentation page provides complete information on data sources and definitions.
+Note for GIS users : The Supplemental Nutrition and Assistance Program (SNAP)-authorized Retailer Access Map (SRAM) is based on 2020 census tract polygons while the Large Retailer Access Map (LRAM) is based on 2010 census tract polygons. The underlying map services used in FARA is also available for both developers and GIS users. See the Geospatial API documentation for more information.
+SRAM and LRAM data files are available in both Excel and machine-readable formats. Previous versions of FARA data and documentation, along with the original Food Desert Locator version of the data and documentation, have been archived and are also available below:
+
+## File Downloads
+
+
+### Current Versions
+
+- 2025 SNAP-authorized Retailer Access Map (SRAM) Data Download (XLSX, 107.39 MB) | Download (ZIP, 18.06 MB) Last Updated 7/27/2026
+
+### 2025 SNAP-authorized Retailer Access Map (SRAM) Data
+
+- Last Updated 7/27/2026
+- 2019 Large Retailer Access Map (LRAM) (formerly known as the Food Access Research Atlas (FARA)) Data Download (XLSX, 81.83 MB) | Download (ZIP, 8.65 MB) Last Updated 4/27/2021
+
+### 2019 Large Retailer Access Map (LRAM) (formerly known as the Food Access Research Atlas (FARA)) Data
+
+- Last Updated 4/27/2021
+
+### Archived Versions
+
+- 2015 Food Access Research Atlas (FARA) Data and Documentation Download (ZIP, 72.14 MB) Last Updated 4/27/2021
+
+### 2015 Food Access Research Atlas (FARA) Data and Documentation
+
+- Last Updated 4/27/2021
+- 2010 Food Access Research Atlas (FARA) Data and Documentation Download (ZIP, 28.3 MB) Last Updated 4/27/2021
+
+### 2010 Food Access Research Atlas (FARA) Data and Documentation
+
+- Last Updated 4/27/2021
+- Archived 2006 Food Desert Locator Download (ZIP, 452.91 KB) Last Updated 4/27/2021
+
+### Archived 2006 Food Desert Locator
+
+- Last Updated 4/27/2021

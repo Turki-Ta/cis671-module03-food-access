@@ -1,0 +1,42 @@
+TITLE: Stores Accepting SNAP Online | Food and Nutrition Administration
+
+# Stores Accepting SNAP Online
+
+- Is My Store Eligible?
+- How Do I Apply?
+- Training Resources
+- SNAP EBT
+- Online Purchasing
+- Retailer Data
+- Fighting Fraud
+- Final Agency Decisions
+
+## SNAP Online Purchasing Pilot
+
+Click on the states in the map below that are currently participating in the SNAP Online Purchasing Pilot to see the participating retailers.
+
+## Frequently Asked Questions
+
+SNAP online is currently available in all 50 states and the District of Columbia. There are only two US Territories (Guam and Virgin Islands) that have yet to implement online purchasing.
+Watch this page for updated information.
+All retailers, including internet retailers, must abide by the FNA retailer stocking requirements in order to be authorized. In addition, SNAP-eligible retailers who want to add online shopping to their e-commerce platform must meet online purchasing requirements and submit a letter of intent to the SNAP Online Purchasing mailbox: sm.fn.snaponline@usda.gov . If you have already reviewed these webpages, and have additional questions, please see our technical assistance questions and answers .
+National Grocers’ Association Foundation and FNA recently launched a cooperative grant project to set up the SNAP EBT Modernization Technical Assistance Center (SEMTAC) website. SEMTAC provides information and technical assistance to retailers who are interested in or currently in the process of accepting SNAP online. For retailers interested in receiving assistance, please visit SEMTAC - National Grocers Association .
+The best way to determine if grocery delivery is available for your location is to visit the retailer websites.
+The delivery zip codes available are those where retailers are able to provide their full line of groceries, which includes the ability to deliver perishable items to that area.
+Only eligible food may be purchased with SNAP benefits; delivery fees and other associated charges may not be paid for with SNAP benefits.
+The use of your EBT card online will still require your unique personal-identification-number (PIN). There are currently three companies that have a PCI compliant method of encrypted-PIN entry that is necessary for online shopping. All participating pilot retailers must work with one of these companies to offer secure PIN entry.
+
+## Online Purchasing Background
+
+The 2014 Farm Bill ( PL 113-79 ) mandated a pilot be conducted to test the feasibility and implications of allowing retail food stores to accept SNAP benefits through online transactions. For households to make online purchases, the online shopping and payment pilot is required to be secure, private, easy to use, and provide similar support to that found for SNAP transactions in a retail store. Benefits cannot be used to pay for fees of any type, such as delivery, service, or convenience fees. The pilot will involve at least five online retailers in at least three states. The goal is to ensure that the foundational infrastructure necessary for running SNAP transactions online operates in a safe and secure manner.
+On Sept. 15, 2016, FNA released a request for retailer volunteers (RFV) to solicit applications for a two-year SNAP Online Purchasing Pilot (Pilot). To be eligible to apply, applicants had to meet the requirements outlined in the RFV. Applications were due by Nov. 7, 2016.
+
+### FNA Announces Selection of Retailers
+
+On Jan. 5, 2017, FNA announced the selection of eight retailers for the initial launch of the SNAP Online Purchasing Pilot (i.e., Amazon, Dash’s Market, Fresh Direct, Hy-Vee, Inc., Safeway, ShopRite, Walmart Stores Inc., and Wright’s Markets, Inc.). Since that time, FNA offered participation in phase one of the pilot to additional retailers.
+Based on selections made by each retailer during the application process, and subsequent agreement by the state agency, the eight states were selected to be part of the pilot (Alabama, Iowa, Maryland, Nebraska, New Jersey, New York, Oregon and Washington).
+The SNAP Online Purchasing Pilot began April 2019 in the State of New York, followed by Washington in January 2020. In early March 2020, Alabama, Iowa, and Oregon also launched the SNAP Online Purchasing Pilot. On April 1, 2020, the SNAP Online Purchasing Pilot expanded to Nebraska.
+
+## More Information
+
+- Electronic Benefits Transfer (EBT) Online Purchasing Pilot RFV

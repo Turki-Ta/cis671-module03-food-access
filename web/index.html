@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car-less and far from a supermarket | USDA Food Access design study</title>
+  <meta name="description" content="Interactive design study of U.S. households with no vehicle that live far from a supermarket, built on the USDA ERS Food Access Research Atlas.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="titles">
+      <h1>Car-less and far from a supermarket</h1>
+      <p id="page-sub"></p>
+    </div>
+    <div class="top-actions">
+      <div class="seg" id="version-switch" role="group" aria-label="Design iteration">
+        <button type="button" data-version="v1" aria-pressed="false">Iteration 1 (V1)</button>
+        <button type="button" data-version="v2" aria-pressed="false">Iteration 2 (V2)</button>
+      </div>
+      <button type="button" class="btn" id="present-toggle" aria-pressed="false" title="Hide the controls for a clean screenshot (shortcut: P, Esc to exit)">Presentation view</button>
+    </div>
+  </header>
+
+  <section class="controls" id="controls" aria-label="Filters and selection">
+    <label class="ctl">
+      <span>Find a county</span>
+      <input type="search" id="county-search" list="county-list" placeholder="e.g. Holmes County, OH" autocomplete="off">
+      <datalist id="county-list"></datalist>
+    </label>
+    <label class="ctl">
+      <span>Sort states by</span>
+      <select id="sort-select">
+        <option value="rate">Statewide rate</option>
+        <option value="count">Households affected</option>
+        <option value="name">Name</option>
+      </select>
+    </label>
+    <div class="ctl v2-only" id="threshold-ctl">
+      <span>Distance to supermarket</span>
+      <div class="seg small" id="threshold-switch" role="group" aria-label="Distance threshold">
+        <button type="button" data-t="half" aria-pressed="false">&gt; &frac12; mi</button>
+        <button type="button" data-t="1" aria-pressed="false">&gt; 1 mi</button>
+        <button type="button" data-t="10" aria-pressed="false">&gt; 10 mi</button>
+        <button type="button" data-t="20" aria-pressed="false">&gt; 20 mi</button>
+      </div>
+    </div>
+    <label class="ctl v2-only" id="n-ctl">
+      <span>Counties per target list: <strong id="n-value">100</strong></span>
+      <input type="range" id="n-slider" min="10" max="500" step="5" value="100">
+    </label>
+    <button type="button" class="btn ghost" id="clear-btn">Clear selection</button>
+    <p class="hint" id="hint"></p>
+  </section>
+
+  <main id="main" class="layout" aria-live="polite"></main>
+
+  <footer class="foot">
+    <p id="source-line"></p>
+    <p class="credit">CIS 671 Module 3 design study, Taher Turki. <a href="data/food_access_subset.csv" download>Download the county table (CSV)</a></p>
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="status" hidden></div>
+  <div id="toast" class="toast" hidden>Presentation view. Press Esc to bring the controls back.</div>
+
+  <script src="vendor/d3.v7.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+* text=auto
+
+# Downloaded files are stored byte for byte
+inputs/** -text
+
+*.png binary
+*.pdf binary

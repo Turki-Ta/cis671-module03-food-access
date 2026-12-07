@@ -1,0 +1,2186 @@
+{
+  "profile": {
+    "rows": 3142,
+    "columns": 25,
+    "states_incl_dc": 51,
+    "missing_cells": 0,
+    "negative_cells": 0,
+    "duplicate_state_county": 0,
+    "threshold_order_violations": 0,
+    "population_min": 82,
+    "population_median": 25872,
+    "population_max": 9818605,
+    "zero_counts": {
+      "vehicle_half": 10,
+      "vehicle_1": 19,
+      "vehicle_10": 713,
+      "vehicle_20": 2642
+    },
+    "county_names_repaired": 1,
+    "columns_kept": 12,
+    "counties_under_1000_households": 120
+  },
+  "source_check": {
+    "ers_release": "2019 Food Access Research Atlas (Large Retailer Access Map), released April 2021",
+    "ers_tracts": 72531,
+    "ers_tracts_null_at_1_mile": 19989,
+    "counties_matched_by_name": 3141,
+    "counties_identical_on_all_12_columns": 3141,
+    "counties_unmatched_by_name": 1
+  },
+  "national": {
+    "households": 116716292,
+    "population": 308745538,
+    "by_threshold": {
+      "half": {
+        "no_vehicle_far_households": 4722832,
+        "rate_pct": 4.05,
+        "rate_pct_3dp": 4.046,
+        "people_far": 215175065,
+        "pop_share_far_pct": 69.69,
+        "counties_with_zero": 10
+      },
+      "1": {
+        "no_vehicle_far_households": 2080499,
+        "rate_pct": 1.78,
+        "rate_pct_3dp": 1.783,
+        "people_far": 122826152,
+        "pop_share_far_pct": 39.78,
+        "counties_with_zero": 19
+      },
+      "10": {
+        "no_vehicle_far_households": 97425,
+        "rate_pct": 0.08,
+        "rate_pct_3dp": 0.083,
+        "people_far": 5144697,
+        "pop_share_far_pct": 1.67,
+        "counties_with_zero": 713
+      },
+      "20": {
+        "no_vehicle_far_households": 16213,
+        "rate_pct": 0.01,
+        "rate_pct_3dp": 0.014,
+        "people_far": 542118,
+        "pop_share_far_pct": 0.18,
+        "counties_with_zero": 2642
+      }
+    }
+  },
+  "county_rate_1mi": {
+    "min": 0.0,
+    "p05": 0.63,
+    "q1": 1.61,
+    "median": 2.55,
+    "q3": 3.88,
+    "p90": 5.62,
+    "p95": 7.11,
+    "p99": 11.06,
+    "max": 54.56,
+    "mean": 3.13,
+    "skewness": 7.44,
+    "counties_at_zero": 19,
+    "counties_above_10pct": 50,
+    "counties_above_15pct": 15,
+    "counties_above_national_rate": 2208,
+    "share_of_axis_used_by_95pct_of_counties_linear": 13.04,
+    "count_median": 332,
+    "count_max": 13735,
+    "count_skewness": 4.68
+  },
+  "pop_share_far_1mi": {
+    "median": 65.88,
+    "q1": 51.82,
+    "q3": 78.24,
+    "skewness": -0.46
+  },
+  "top_counties_by_rate_1mi": [
+    {
+      "county": "Kusilvak Census Area",
+      "state": "Alaska",
+      "st": "AK",
+      "households": 1745,
+      "population": 7459,
+      "no_vehicle_far": 952,
+      "rate_pct": 54.56,
+      "pop_share_far_pct": 62.89
+    },
+    {
+      "county": "Bethel Census Area",
+      "state": "Alaska",
+      "st": "AK",
+      "households": 4651,
+      "population": 17013,
+      "no_vehicle_far": 2299,
+      "rate_pct": 49.43,
+      "pop_share_far_pct": 77.94
+    },
+    {
+      "county": "Lake and Peninsula Borough",
+      "state": "Alaska",
+      "st": "AK",
+      "households": 553,
+      "population": 1631,
+      "no_vehicle_far": 259,
+      "rate_pct": 46.84,
+      "pop_share_far_pct": 100.0
+    },
+    {
+      "county": "Yukon-Koyukuk Census Area",
+      "state": "Alaska",
+      "st": "AK",
+      "households": 2217,
+      "population": 5588,
+      "no_vehicle_far": 1019,
+      "rate_pct": 45.96,
+      "pop_share_far_pct": 90.34
+    },
+    {
+      "county": "Northwest Arctic Borough",
+      "state": "Alaska",
+      "st": "AK",
+      "households": 1919,
+      "population": 7523,
+      "no_vehicle_far": 760,
+      "rate_pct": 39.6,
+      "pop_share_far_pct": 52.78
+    },
+    {
+      "county": "Nome Census Area",
+      "state": "Alaska",
+      "st": "AK",
+      "households": 2815,
+      "population": 9492,
+      "no_vehicle_far": 1032,
+      "rate_pct": 36.66,
+      "pop_share_far_pct": 50.77
+    },
+    {
+      "county": "Dillingham Census Area",
+      "state": "Alaska",
+      "st": "AK",
+      "households": 1563,
+      "population": 4847,
+      "no_vehicle_far": 548,
+      "rate_pct": 35.06,
+      "pop_share_far_pct": 84.05
+    },
+    {
+      "county": "Hoonah-Angoon Census Area",
+      "state": "Alaska",
+      "st": "AK",
+      "households": 913,
+      "population": 2150,
+      "no_vehicle_far": 281,
+      "rate_pct": 30.78,
+      "pop_share_far_pct": 100.0
+    },
+    {
+      "county": "Holmes County",
+      "state": "Ohio",
+      "st": "OH",
+      "households": 12554,
+      "population": 42366,
+      "no_vehicle_far": 3269,
+      "rate_pct": 26.04,
+      "pop_share_far_pct": 85.37
+    },
+    {
+      "county": "LaGrange County",
+      "state": "Indiana",
+      "st": "IN",
+      "households": 11598,
+      "population": 37128,
+      "no_vehicle_far": 2788,
+      "rate_pct": 24.04,
+      "pop_share_far_pct": 85.42
+    },
+    {
+      "county": "Aleutians East Borough",
+      "state": "Alaska",
+      "st": "AK",
+      "households": 553,
+      "population": 3141,
+      "no_vehicle_far": 126,
+      "rate_pct": 22.78,
+      "pop_share_far_pct": 93.92
+    },
+    {
+      "county": "Kalawao County",
+      "state": "Hawaii",
+      "st": "HI",
+      "households": 69,
+      "population": 90,
+      "no_vehicle_far": 15,
+      "rate_pct": 21.74,
+      "pop_share_far_pct": 100.0
+    },
+    {
+      "county": "North Slope Borough",
+      "state": "Alaska",
+      "st": "AK",
+      "households": 2029,
+      "population": 9430,
+      "no_vehicle_far": 379,
+      "rate_pct": 18.68,
+      "pop_share_far_pct": 50.46
+    },
+    {
+      "county": "Wolfe County",
+      "state": "Kentucky",
+      "st": "KY",
+      "households": 3065,
+      "population": 7355,
+      "no_vehicle_far": 531,
+      "rate_pct": 17.32,
+      "pop_share_far_pct": 91.75
+    },
+    {
+      "county": "Todd County",
+      "state": "South Dakota",
+      "st": "SD",
+      "households": 2780,
+      "population": 9612,
+      "no_vehicle_far": 455,
+      "rate_pct": 16.37,
+      "pop_share_far_pct": 73.75
+    }
+  ],
+  "top_counties_by_count_1mi": [
+    {
+      "county": "Maricopa County",
+      "state": "Arizona",
+      "st": "AZ",
+      "households": 1411583,
+      "population": 3817117,
+      "no_vehicle_far": 13735,
+      "rate_pct": 0.97,
+      "pop_share_far_pct": 23.66
+    },
+    {
+      "county": "Allegheny County",
+      "state": "Pennsylvania",
+      "st": "PA",
+      "households": 533960,
+      "population": 1223348,
+      "no_vehicle_far": 11955,
+      "rate_pct": 2.24,
+      "pop_share_far_pct": 29.5
+    },
+    {
+      "county": "Harris County",
+      "state": "Texas",
+      "st": "TX",
+      "households": 1435155,
+      "population": 4092459,
+      "no_vehicle_far": 11094,
+      "rate_pct": 0.77,
+      "pop_share_far_pct": 20.89
+    },
+    {
+      "county": "Bexar County",
+      "state": "Texas",
+      "st": "TX",
+      "households": 608931,
+      "population": 1714773,
+      "no_vehicle_far": 10436,
+      "rate_pct": 1.71,
+      "pop_share_far_pct": 33.87
+    },
+    {
+      "county": "Dallas County",
+      "state": "Texas",
+      "st": "TX",
+      "households": 855960,
+      "population": 2368139,
+      "no_vehicle_far": 10112,
+      "rate_pct": 1.18,
+      "pop_share_far_pct": 20.05
+    },
+    {
+      "county": "Cook County",
+      "state": "Illinois",
+      "st": "IL",
+      "households": 1966356,
+      "population": 5194675,
+      "no_vehicle_far": 9675,
+      "rate_pct": 0.49,
+      "pop_share_far_pct": 7.46
+    },
+    {
+      "county": "Fulton County",
+      "state": "Georgia",
+      "st": "GA",
+      "households": 376377,
+      "population": 920581,
+      "no_vehicle_far": 9582,
+      "rate_pct": 2.55,
+      "pop_share_far_pct": 29.52
+    },
+    {
+      "county": "Lancaster County",
+      "state": "Pennsylvania",
+      "st": "PA",
+      "households": 193602,
+      "population": 519445,
+      "no_vehicle_far": 9337,
+      "rate_pct": 4.82,
+      "pop_share_far_pct": 48.55
+    },
+    {
+      "county": "Marion County",
+      "state": "Indiana",
+      "st": "IN",
+      "households": 366176,
+      "population": 903393,
+      "no_vehicle_far": 9036,
+      "rate_pct": 2.47,
+      "pop_share_far_pct": 34.09
+    },
+    {
+      "county": "Erie County",
+      "state": "New York",
+      "st": "NY",
+      "households": 383164,
+      "population": 919040,
+      "no_vehicle_far": 9027,
+      "rate_pct": 2.36,
+      "pop_share_far_pct": 31.93
+    },
+    {
+      "county": "Hamilton County",
+      "state": "Ohio",
+      "st": "OH",
+      "households": 333945,
+      "population": 802374,
+      "no_vehicle_far": 8899,
+      "rate_pct": 2.66,
+      "pop_share_far_pct": 33.13
+    },
+    {
+      "county": "Jefferson County",
+      "state": "Alabama",
+      "st": "AL",
+      "households": 263568,
+      "population": 658466,
+      "no_vehicle_far": 8404,
+      "rate_pct": 3.19,
+      "pop_share_far_pct": 46.61
+    },
+    {
+      "county": "Wayne County",
+      "state": "Michigan",
+      "st": "MI",
+      "households": 702749,
+      "population": 1820584,
+      "no_vehicle_far": 8347,
+      "rate_pct": 1.19,
+      "pop_share_far_pct": 15.64
+    },
+    {
+      "county": "San Bernardino County",
+      "state": "California",
+      "st": "CA",
+      "households": 611618,
+      "population": 2035210,
+      "no_vehicle_far": 8211,
+      "rate_pct": 1.34,
+      "pop_share_far_pct": 30.8
+    },
+    {
+      "county": "Los Angeles County",
+      "state": "California",
+      "st": "CA",
+      "households": 3241204,
+      "population": 9818605,
+      "no_vehicle_far": 7481,
+      "rate_pct": 0.23,
+      "pop_share_far_pct": 7.23
+    }
+  ],
+  "top10_by_rate_1mi_summary": {
+    "in_alaska": 8,
+    "outside_alaska": [
+      "Holmes County, OH",
+      "LaGrange County, IN"
+    ],
+    "combined_no_vehicle_far": 13207,
+    "combined_households": 40528,
+    "largest_single_county": {
+      "county": "Maricopa County",
+      "state": "Arizona",
+      "st": "AZ",
+      "households": 1411583,
+      "population": 3817117,
+      "no_vehicle_far": 13735,
+      "rate_pct": 0.97,
+      "pop_share_far_pct": 23.66
+    }
+  },
+  "states_1mi": [
+    {
+      "rank_by_rate": 1,
+      "state": "Alaska",
+      "st": "AK",
+      "region": "West",
+      "counties": 29,
+      "households": 258058,
+      "no_vehicle_far": 12859,
+      "rate_pct": 4.98,
+      "share_of_national_pct": 0.62,
+      "median_county_rate_pct": 6.53,
+      "min_county_rate_pct": 0.69,
+      "max_county_rate_pct": 54.56,
+      "pop_share_far_pct": 53.97
+    },
+    {
+      "rank_by_rate": 2,
+      "state": "West Virginia",
+      "st": "WV",
+      "region": "South",
+      "counties": 55,
+      "households": 763831,
+      "no_vehicle_far": 33739,
+      "rate_pct": 4.42,
+      "share_of_national_pct": 1.62,
+      "median_county_rate_pct": 4.82,
+      "min_county_rate_pct": 1.93,
+      "max_county_rate_pct": 12.77,
+      "pop_share_far_pct": 66.3
+    },
+    {
+      "rank_by_rate": 3,
+      "state": "Mississippi",
+      "st": "MS",
+      "region": "South",
+      "counties": 82,
+      "households": 1115768,
+      "no_vehicle_far": 42540,
+      "rate_pct": 3.81,
+      "share_of_national_pct": 2.04,
+      "median_county_rate_pct": 4.38,
+      "min_county_rate_pct": 1.09,
+      "max_county_rate_pct": 13.47,
+      "pop_share_far_pct": 68.68
+    },
+    {
+      "rank_by_rate": 4,
+      "state": "Kentucky",
+      "st": "KY",
+      "region": "South",
+      "counties": 120,
+      "households": 1719965,
+      "no_vehicle_far": 58269,
+      "rate_pct": 3.39,
+      "share_of_national_pct": 2.8,
+      "median_county_rate_pct": 4.05,
+      "min_county_rate_pct": 0.88,
+      "max_county_rate_pct": 17.32,
+      "pop_share_far_pct": 58.35
+    },
+    {
+      "rank_by_rate": 5,
+      "state": "South Carolina",
+      "st": "SC",
+      "region": "South",
+      "counties": 46,
+      "households": 1801181,
+      "no_vehicle_far": 60621,
+      "rate_pct": 3.37,
+      "share_of_national_pct": 2.91,
+      "median_county_rate_pct": 4.66,
+      "min_county_rate_pct": 1.41,
+      "max_county_rate_pct": 8.46,
+      "pop_share_far_pct": 60.91
+    },
+    {
+      "rank_by_rate": 6,
+      "state": "Louisiana",
+      "st": "LA",
+      "region": "South",
+      "counties": 64,
+      "households": 1728360,
+      "no_vehicle_far": 55146,
+      "rate_pct": 3.19,
+      "share_of_national_pct": 2.65,
+      "median_county_rate_pct": 4.03,
+      "min_county_rate_pct": 0.78,
+      "max_county_rate_pct": 9.76,
+      "pop_share_far_pct": 50.02
+    },
+    {
+      "rank_by_rate": 7,
+      "state": "Alabama",
+      "st": "AL",
+      "region": "South",
+      "counties": 67,
+      "households": 1883791,
+      "no_vehicle_far": 58528,
+      "rate_pct": 3.11,
+      "share_of_national_pct": 2.81,
+      "median_county_rate_pct": 3.51,
+      "min_county_rate_pct": 1.46,
+      "max_county_rate_pct": 14.85,
+      "pop_share_far_pct": 61.42
+    },
+    {
+      "rank_by_rate": 8,
+      "state": "Arkansas",
+      "st": "AR",
+      "region": "South",
+      "counties": 75,
+      "households": 1147084,
+      "no_vehicle_far": 35393,
+      "rate_pct": 3.09,
+      "share_of_national_pct": 1.7,
+      "median_county_rate_pct": 3.39,
+      "min_county_rate_pct": 1.26,
+      "max_county_rate_pct": 11.99,
+      "pop_share_far_pct": 60.85
+    },
+    {
+      "rank_by_rate": 9,
+      "state": "Maine",
+      "st": "ME",
+      "region": "Northeast",
+      "counties": 16,
+      "households": 557219,
+      "no_vehicle_far": 15667,
+      "rate_pct": 2.81,
+      "share_of_national_pct": 0.75,
+      "median_county_rate_pct": 3.44,
+      "min_county_rate_pct": 1.76,
+      "max_county_rate_pct": 5.52,
+      "pop_share_far_pct": 65.12
+    },
+    {
+      "rank_by_rate": 10,
+      "state": "Georgia",
+      "st": "GA",
+      "region": "South",
+      "counties": 159,
+      "households": 3585584,
+      "no_vehicle_far": 93379,
+      "rate_pct": 2.6,
+      "share_of_national_pct": 4.49,
+      "median_county_rate_pct": 3.66,
+      "min_county_rate_pct": 0.88,
+      "max_county_rate_pct": 12.04,
+      "pop_share_far_pct": 54.77
+    },
+    {
+      "rank_by_rate": 11,
+      "state": "Vermont",
+      "st": "VT",
+      "region": "Northeast",
+      "counties": 14,
+      "households": 256442,
+      "no_vehicle_far": 6642,
+      "rate_pct": 2.59,
+      "share_of_national_pct": 0.32,
+      "median_county_rate_pct": 3.03,
+      "min_county_rate_pct": 1.16,
+      "max_county_rate_pct": 4.72,
+      "pop_share_far_pct": 64.33
+    },
+    {
+      "rank_by_rate": 12,
+      "state": "Indiana",
+      "st": "IN",
+      "region": "Midwest",
+      "counties": 92,
+      "households": 2502154,
+      "no_vehicle_far": 63883,
+      "rate_pct": 2.55,
+      "share_of_national_pct": 3.07,
+      "median_county_rate_pct": 2.3,
+      "min_county_rate_pct": 0.93,
+      "max_county_rate_pct": 24.04,
+      "pop_share_far_pct": 54.79
+    },
+    {
+      "rank_by_rate": 13,
+      "state": "Tennessee",
+      "st": "TN",
+      "region": "South",
+      "counties": 95,
+      "households": 2493552,
+      "no_vehicle_far": 63451,
+      "rate_pct": 2.54,
+      "share_of_national_pct": 3.05,
+      "median_county_rate_pct": 3.21,
+      "min_county_rate_pct": 0.84,
+      "max_county_rate_pct": 8.55,
+      "pop_share_far_pct": 59.09
+    },
+    {
+      "rank_by_rate": 14,
+      "state": "North Carolina",
+      "st": "NC",
+      "region": "South",
+      "counties": 100,
+      "households": 3745155,
+      "no_vehicle_far": 93571,
+      "rate_pct": 2.5,
+      "share_of_national_pct": 4.5,
+      "median_county_rate_pct": 3.45,
+      "min_county_rate_pct": 0.66,
+      "max_county_rate_pct": 10.03,
+      "pop_share_far_pct": 55.9
+    },
+    {
+      "rank_by_rate": 15,
+      "state": "Ohio",
+      "st": "OH",
+      "region": "Midwest",
+      "counties": 88,
+      "households": 4603435,
+      "no_vehicle_far": 111243,
+      "rate_pct": 2.42,
+      "share_of_national_pct": 5.35,
+      "median_county_rate_pct": 3.03,
+      "min_county_rate_pct": 0.95,
+      "max_county_rate_pct": 26.04,
+      "pop_share_far_pct": 46.14
+    },
+    {
+      "rank_by_rate": 16,
+      "state": "Pennsylvania",
+      "st": "PA",
+      "region": "Northeast",
+      "counties": 67,
+      "households": 5018904,
+      "no_vehicle_far": 114636,
+      "rate_pct": 2.28,
+      "share_of_national_pct": 5.51,
+      "median_county_rate_pct": 3.07,
+      "min_county_rate_pct": 0.08,
+      "max_county_rate_pct": 6.98,
+      "pop_share_far_pct": 42.67
+    },
+    {
+      "rank_by_rate": 17,
+      "state": "Michigan",
+      "st": "MI",
+      "region": "Midwest",
+      "counties": 83,
+      "households": 3872508,
+      "no_vehicle_far": 84364,
+      "rate_pct": 2.18,
+      "share_of_national_pct": 4.05,
+      "median_county_rate_pct": 3.23,
+      "min_county_rate_pct": 1.09,
+      "max_county_rate_pct": 6.57,
+      "pop_share_far_pct": 46.4
+    },
+    {
+      "rank_by_rate": 18,
+      "state": "New Hampshire",
+      "st": "NH",
+      "region": "Northeast",
+      "counties": 10,
+      "households": 518973,
+      "no_vehicle_far": 11251,
+      "rate_pct": 2.17,
+      "share_of_national_pct": 0.54,
+      "median_county_rate_pct": 2.82,
+      "min_county_rate_pct": 1.28,
+      "max_county_rate_pct": 4.5,
+      "pop_share_far_pct": 65.22
+    },
+    {
+      "rank_by_rate": 19,
+      "state": "Missouri",
+      "st": "MO",
+      "region": "Midwest",
+      "counties": 115,
+      "households": 2375611,
+      "no_vehicle_far": 50627,
+      "rate_pct": 2.13,
+      "share_of_national_pct": 2.43,
+      "median_county_rate_pct": 2.87,
+      "min_county_rate_pct": 1.07,
+      "max_county_rate_pct": 9.07,
+      "pop_share_far_pct": 48.62
+    },
+    {
+      "rank_by_rate": 20,
+      "state": "Oklahoma",
+      "st": "OK",
+      "region": "South",
+      "counties": 77,
+      "households": 1460450,
+      "no_vehicle_far": 30643,
+      "rate_pct": 2.1,
+      "share_of_national_pct": 1.47,
+      "median_county_rate_pct": 2.38,
+      "min_county_rate_pct": 0.42,
+      "max_county_rate_pct": 5.92,
+      "pop_share_far_pct": 50.89
+    },
+    {
+      "rank_by_rate": 21,
+      "state": "New Mexico",
+      "st": "NM",
+      "region": "West",
+      "counties": 33,
+      "households": 791395,
+      "no_vehicle_far": 15813,
+      "rate_pct": 2.0,
+      "share_of_national_pct": 0.76,
+      "median_county_rate_pct": 2.68,
+      "min_county_rate_pct": 0.0,
+      "max_county_rate_pct": 8.58,
+      "pop_share_far_pct": 49.2
+    },
+    {
+      "rank_by_rate": 22,
+      "state": "Virginia",
+      "st": "VA",
+      "region": "South",
+      "counties": 133,
+      "households": 3056058,
+      "no_vehicle_far": 60095,
+      "rate_pct": 1.97,
+      "share_of_national_pct": 2.89,
+      "median_county_rate_pct": 3.06,
+      "min_county_rate_pct": 0.0,
+      "max_county_rate_pct": 12.59,
+      "pop_share_far_pct": 42.68
+    },
+    {
+      "rank_by_rate": 23,
+      "state": "South Dakota",
+      "st": "SD",
+      "region": "Midwest",
+      "counties": 66,
+      "households": 322282,
+      "no_vehicle_far": 6116,
+      "rate_pct": 1.9,
+      "share_of_national_pct": 0.29,
+      "median_county_rate_pct": 2.01,
+      "min_county_rate_pct": 0.0,
+      "max_county_rate_pct": 16.37,
+      "pop_share_far_pct": 52.87
+    },
+    {
+      "rank_by_rate": 24,
+      "state": "Kansas",
+      "st": "KS",
+      "region": "Midwest",
+      "counties": 105,
+      "households": 1112096,
+      "no_vehicle_far": 20480,
+      "rate_pct": 1.84,
+      "share_of_national_pct": 0.98,
+      "median_county_rate_pct": 1.5,
+      "min_county_rate_pct": 0.0,
+      "max_county_rate_pct": 6.43,
+      "pop_share_far_pct": 43.74
+    },
+    {
+      "rank_by_rate": 25,
+      "state": "Delaware",
+      "st": "DE",
+      "region": "South",
+      "counties": 3,
+      "households": 342297,
+      "no_vehicle_far": 6263,
+      "rate_pct": 1.83,
+      "share_of_national_pct": 0.3,
+      "median_county_rate_pct": 1.87,
+      "min_county_rate_pct": 1.59,
+      "max_county_rate_pct": 2.59,
+      "pop_share_far_pct": 45.68
+    },
+    {
+      "rank_by_rate": 26,
+      "state": "Wisconsin",
+      "st": "WI",
+      "region": "Midwest",
+      "counties": 72,
+      "households": 2279768,
+      "no_vehicle_far": 40393,
+      "rate_pct": 1.77,
+      "share_of_national_pct": 1.94,
+      "median_county_rate_pct": 2.34,
+      "min_county_rate_pct": 0.69,
+      "max_county_rate_pct": 8.57,
+      "pop_share_far_pct": 47.24
+    },
+    {
+      "rank_by_rate": 27,
+      "state": "Minnesota",
+      "st": "MN",
+      "region": "Midwest",
+      "counties": 87,
+      "households": 2087227,
+      "no_vehicle_far": 36969,
+      "rate_pct": 1.77,
+      "share_of_national_pct": 1.78,
+      "median_county_rate_pct": 2.16,
+      "min_county_rate_pct": 0.07,
+      "max_county_rate_pct": 5.56,
+      "pop_share_far_pct": 47.93
+    },
+    {
+      "rank_by_rate": 28,
+      "state": "Wyoming",
+      "st": "WY",
+      "region": "West",
+      "counties": 23,
+      "households": 226879,
+      "no_vehicle_far": 3930,
+      "rate_pct": 1.73,
+      "share_of_national_pct": 0.19,
+      "median_county_rate_pct": 1.33,
+      "min_county_rate_pct": 0.28,
+      "max_county_rate_pct": 2.83,
+      "pop_share_far_pct": 56.61
+    },
+    {
+      "rank_by_rate": 29,
+      "state": "Iowa",
+      "st": "IA",
+      "region": "Midwest",
+      "counties": 99,
+      "households": 1221576,
+      "no_vehicle_far": 20111,
+      "rate_pct": 1.65,
+      "share_of_national_pct": 0.97,
+      "median_county_rate_pct": 1.79,
+      "min_county_rate_pct": 0.54,
+      "max_county_rate_pct": 9.65,
+      "pop_share_far_pct": 45.78
+    },
+    {
+      "rank_by_rate": 30,
+      "state": "Arizona",
+      "st": "AZ",
+      "region": "West",
+      "counties": 15,
+      "households": 2380990,
+      "no_vehicle_far": 37619,
+      "rate_pct": 1.58,
+      "share_of_national_pct": 1.81,
+      "median_county_rate_pct": 2.76,
+      "min_county_rate_pct": 0.97,
+      "max_county_rate_pct": 11.22,
+      "pop_share_far_pct": 35.51
+    },
+    {
+      "rank_by_rate": 31,
+      "state": "Rhode Island",
+      "st": "RI",
+      "region": "Northeast",
+      "counties": 5,
+      "households": 413600,
+      "no_vehicle_far": 6419,
+      "rate_pct": 1.55,
+      "share_of_national_pct": 0.31,
+      "median_county_rate_pct": 1.36,
+      "min_county_rate_pct": 1.11,
+      "max_county_rate_pct": 5.31,
+      "pop_share_far_pct": 32.61
+    },
+    {
+      "rank_by_rate": 32,
+      "state": "Hawaii",
+      "st": "HI",
+      "region": "West",
+      "counties": 5,
+      "households": 455338,
+      "no_vehicle_far": 6897,
+      "rate_pct": 1.51,
+      "share_of_national_pct": 0.33,
+      "median_county_rate_pct": 2.62,
+      "min_county_rate_pct": 1.12,
+      "max_county_rate_pct": 21.74,
+      "pop_share_far_pct": 37.17
+    },
+    {
+      "rank_by_rate": 33,
+      "state": "Texas",
+      "st": "TX",
+      "region": "South",
+      "counties": 254,
+      "households": 8922933,
+      "no_vehicle_far": 135150,
+      "rate_pct": 1.51,
+      "share_of_national_pct": 6.5,
+      "median_county_rate_pct": 2.14,
+      "min_county_rate_pct": 0.0,
+      "max_county_rate_pct": 10.0,
+      "pop_share_far_pct": 39.64
+    },
+    {
+      "rank_by_rate": 34,
+      "state": "Connecticut",
+      "st": "CT",
+      "region": "Northeast",
+      "counties": 8,
+      "households": 1371087,
+      "no_vehicle_far": 20516,
+      "rate_pct": 1.5,
+      "share_of_national_pct": 0.99,
+      "median_county_rate_pct": 1.75,
+      "min_county_rate_pct": 1.04,
+      "max_county_rate_pct": 2.47,
+      "pop_share_far_pct": 41.92
+    },
+    {
+      "rank_by_rate": 35,
+      "state": "Montana",
+      "st": "MT",
+      "region": "West",
+      "counties": 56,
+      "households": 409607,
+      "no_vehicle_far": 5984,
+      "rate_pct": 1.46,
+      "share_of_national_pct": 0.29,
+      "median_county_rate_pct": 1.73,
+      "min_county_rate_pct": 0.0,
+      "max_county_rate_pct": 12.04,
+      "pop_share_far_pct": 51.61
+    },
+    {
+      "rank_by_rate": 36,
+      "state": "Massachusetts",
+      "st": "MA",
+      "region": "Northeast",
+      "counties": 14,
+      "households": 2547075,
+      "no_vehicle_far": 36638,
+      "rate_pct": 1.44,
+      "share_of_national_pct": 1.76,
+      "median_county_rate_pct": 1.54,
+      "min_county_rate_pct": 0.15,
+      "max_county_rate_pct": 4.12,
+      "pop_share_far_pct": 35.93
+    },
+    {
+      "rank_by_rate": 37,
+      "state": "Illinois",
+      "st": "IL",
+      "region": "Midwest",
+      "counties": 102,
+      "households": 4836972,
+      "no_vehicle_far": 69252,
+      "rate_pct": 1.43,
+      "share_of_national_pct": 3.33,
+      "median_county_rate_pct": 2.52,
+      "min_county_rate_pct": 0.49,
+      "max_county_rate_pct": 9.2,
+      "pop_share_far_pct": 31.36
+    },
+    {
+      "rank_by_rate": 38,
+      "state": "New Jersey",
+      "st": "NJ",
+      "region": "Northeast",
+      "counties": 21,
+      "households": 3214360,
+      "no_vehicle_far": 45141,
+      "rate_pct": 1.4,
+      "share_of_national_pct": 2.17,
+      "median_county_rate_pct": 1.68,
+      "min_county_rate_pct": 0.06,
+      "max_county_rate_pct": 4.23,
+      "pop_share_far_pct": 30.04
+    },
+    {
+      "rank_by_rate": 39,
+      "state": "Florida",
+      "st": "FL",
+      "region": "South",
+      "counties": 67,
+      "households": 7420802,
+      "no_vehicle_far": 104091,
+      "rate_pct": 1.4,
+      "share_of_national_pct": 5.0,
+      "median_county_rate_pct": 2.3,
+      "min_county_rate_pct": 0.22,
+      "max_county_rate_pct": 8.8,
+      "pop_share_far_pct": 34.95
+    },
+    {
+      "rank_by_rate": 40,
+      "state": "Maryland",
+      "st": "MD",
+      "region": "South",
+      "counties": 24,
+      "households": 2156411,
+      "no_vehicle_far": 29043,
+      "rate_pct": 1.35,
+      "share_of_national_pct": 1.4,
+      "median_county_rate_pct": 2.22,
+      "min_county_rate_pct": 0.45,
+      "max_county_rate_pct": 5.34,
+      "pop_share_far_pct": 35.43
+    },
+    {
+      "rank_by_rate": 41,
+      "state": "New York",
+      "st": "NY",
+      "region": "Northeast",
+      "counties": 62,
+      "households": 7317755,
+      "no_vehicle_far": 94676,
+      "rate_pct": 1.29,
+      "share_of_national_pct": 4.55,
+      "median_county_rate_pct": 3.11,
+      "min_county_rate_pct": 0.0,
+      "max_county_rate_pct": 11.37,
+      "pop_share_far_pct": 23.43
+    },
+    {
+      "rank_by_rate": 42,
+      "state": "Idaho",
+      "st": "ID",
+      "region": "West",
+      "counties": 44,
+      "households": 579408,
+      "no_vehicle_far": 6956,
+      "rate_pct": 1.2,
+      "share_of_national_pct": 0.33,
+      "median_county_rate_pct": 1.29,
+      "min_county_rate_pct": 0.19,
+      "max_county_rate_pct": 3.53,
+      "pop_share_far_pct": 48.48
+    },
+    {
+      "rank_by_rate": 43,
+      "state": "Nebraska",
+      "st": "NE",
+      "region": "Midwest",
+      "counties": 93,
+      "households": 721130,
+      "no_vehicle_far": 8594,
+      "rate_pct": 1.19,
+      "share_of_national_pct": 0.41,
+      "median_county_rate_pct": 1.4,
+      "min_county_rate_pct": 0.0,
+      "max_county_rate_pct": 5.98,
+      "pop_share_far_pct": 37.33
+    },
+    {
+      "rank_by_rate": 44,
+      "state": "North Dakota",
+      "st": "ND",
+      "region": "Midwest",
+      "counties": 53,
+      "households": 281192,
+      "no_vehicle_far": 3325,
+      "rate_pct": 1.18,
+      "share_of_national_pct": 0.16,
+      "median_county_rate_pct": 1.15,
+      "min_county_rate_pct": 0.16,
+      "max_county_rate_pct": 8.11,
+      "pop_share_far_pct": 43.93
+    },
+    {
+      "rank_by_rate": 45,
+      "state": "Oregon",
+      "st": "OR",
+      "region": "West",
+      "counties": 36,
+      "households": 1518938,
+      "no_vehicle_far": 17811,
+      "rate_pct": 1.17,
+      "share_of_national_pct": 0.86,
+      "median_county_rate_pct": 1.89,
+      "min_county_rate_pct": 0.34,
+      "max_county_rate_pct": 4.61,
+      "pop_share_far_pct": 33.72
+    },
+    {
+      "rank_by_rate": 46,
+      "state": "Nevada",
+      "st": "NV",
+      "region": "West",
+      "counties": 17,
+      "households": 1006250,
+      "no_vehicle_far": 11028,
+      "rate_pct": 1.1,
+      "share_of_national_pct": 0.53,
+      "median_county_rate_pct": 1.82,
+      "min_county_rate_pct": 0.26,
+      "max_county_rate_pct": 10.09,
+      "pop_share_far_pct": 27.73
+    },
+    {
+      "rank_by_rate": 47,
+      "state": "Washington",
+      "st": "WA",
+      "region": "West",
+      "counties": 39,
+      "households": 2620076,
+      "no_vehicle_far": 27886,
+      "rate_pct": 1.06,
+      "share_of_national_pct": 1.34,
+      "median_county_rate_pct": 1.54,
+      "min_county_rate_pct": 0.48,
+      "max_county_rate_pct": 3.79,
+      "pop_share_far_pct": 38.58
+    },
+    {
+      "rank_by_rate": 48,
+      "state": "District of Columbia",
+      "st": "DC",
+      "region": "South",
+      "counties": 1,
+      "households": 266707,
+      "no_vehicle_far": 2770,
+      "rate_pct": 1.04,
+      "share_of_national_pct": 0.13,
+      "median_county_rate_pct": 1.04,
+      "min_county_rate_pct": 1.04,
+      "max_county_rate_pct": 1.04,
+      "pop_share_far_pct": 4.6
+    },
+    {
+      "rank_by_rate": 49,
+      "state": "Colorado",
+      "st": "CO",
+      "region": "West",
+      "counties": 64,
+      "households": 1972868,
+      "no_vehicle_far": 18756,
+      "rate_pct": 0.95,
+      "share_of_national_pct": 0.9,
+      "median_county_rate_pct": 1.33,
+      "min_county_rate_pct": 0.08,
+      "max_county_rate_pct": 8.84,
+      "pop_share_far_pct": 34.42
+    },
+    {
+      "rank_by_rate": 50,
+      "state": "Utah",
+      "st": "UT",
+      "region": "West",
+      "counties": 29,
+      "households": 877692,
+      "no_vehicle_far": 6625,
+      "rate_pct": 0.75,
+      "share_of_national_pct": 0.32,
+      "median_county_rate_pct": 1.08,
+      "min_county_rate_pct": 0.0,
+      "max_county_rate_pct": 5.75,
+      "pop_share_far_pct": 32.25
+    },
+    {
+      "rank_by_rate": 51,
+      "state": "California",
+      "st": "CA",
+      "region": "West",
+      "counties": 58,
+      "households": 12577498,
+      "no_vehicle_far": 78700,
+      "rate_pct": 0.63,
+      "share_of_national_pct": 3.78,
+      "median_county_rate_pct": 1.34,
+      "min_county_rate_pct": 0.11,
+      "max_county_rate_pct": 6.04,
+      "pop_share_far_pct": 18.47
+    }
+  ],
+  "states_1mi_summary": {
+    "states_above_national_rate": 25,
+    "top5_by_rate": [
+      "AK",
+      "WV",
+      "MS",
+      "KY",
+      "SC"
+    ],
+    "bottom3_by_rate": [
+      "CO",
+      "UT",
+      "CA"
+    ],
+    "top5_by_count": [
+      "TX",
+      "PA",
+      "OH",
+      "FL",
+      "NY"
+    ],
+    "south_states_in_top10_by_rate": 8
+  },
+  "regions_1mi": [
+    {
+      "region": "South",
+      "counties": 1422,
+      "households": 43609929,
+      "no_vehicle_far": 962692,
+      "rate_pct": 2.21,
+      "share_of_national_pct": 46.27
+    },
+    {
+      "region": "Midwest",
+      "counties": 1055,
+      "households": 26215951,
+      "no_vehicle_far": 515357,
+      "rate_pct": 1.97,
+      "share_of_national_pct": 24.77
+    },
+    {
+      "region": "Northeast",
+      "counties": 217,
+      "households": 21215415,
+      "no_vehicle_far": 351586,
+      "rate_pct": 1.66,
+      "share_of_national_pct": 16.9
+    },
+    {
+      "region": "West",
+      "counties": 448,
+      "households": 25674997,
+      "no_vehicle_far": 250864,
+      "rate_pct": 0.98,
+      "share_of_national_pct": 12.06
+    }
+  ],
+  "distance_vs_no_vehicle": {
+    "half": {
+      "pearson_r": 0.21,
+      "spearman_rho": 0.3
+    },
+    "1": {
+      "pearson_r": 0.4,
+      "spearman_rho": 0.61
+    },
+    "10": {
+      "pearson_r": 0.47,
+      "spearman_rho": 0.89
+    },
+    "20": {
+      "pearson_r": 0.45,
+      "spearman_rho": 0.82
+    }
+  },
+  "remote_counties_1mi": {
+    "definition": "counties where at least 90% of residents live more than 1 mile from a supermarket",
+    "counties": 251,
+    "rate_min": 0.0,
+    "rate_median": 4.16,
+    "rate_max": 46.84,
+    "below_national_rate": 38,
+    "below_national_rate_pct": 15.14,
+    "with_zero_households": 5,
+    "below_national_top_states": {
+      "NE": 8,
+      "TX": 7,
+      "ND": 5,
+      "ID": 3,
+      "CO": 2
+    },
+    "examples_all_far_no_carless": [
+      "Arthur County, NE",
+      "Catron County, NM",
+      "Glasscock County, TX",
+      "King County, TX",
+      "Loving County, TX"
+    ]
+  },
+  "near_but_carless_1mi": {
+    "definition": "counties below the median share of residents beyond 1 mile, yet in the top 5% for the no-vehicle rate",
+    "counties": 20,
+    "examples": [
+      {
+        "county": "Kusilvak Census Area",
+        "state": "Alaska",
+        "st": "AK",
+        "households": 1745,
+        "population": 7459,
+        "no_vehicle_far": 952,
+        "rate_pct": 54.56,
+        "pop_share_far_pct": 62.89
+      },
+      {
+        "county": "Northwest Arctic Borough",
+        "state": "Alaska",
+        "st": "AK",
+        "households": 1919,
+        "population": 7523,
+        "no_vehicle_far": 760,
+        "rate_pct": 39.6,
+        "pop_share_far_pct": 52.78
+      },
+      {
+        "county": "Nome Census Area",
+        "state": "Alaska",
+        "st": "AK",
+        "households": 2815,
+        "population": 9492,
+        "no_vehicle_far": 1032,
+        "rate_pct": 36.66,
+        "pop_share_far_pct": 50.77
+      },
+      {
+        "county": "North Slope Borough",
+        "state": "Alaska",
+        "st": "AK",
+        "households": 2029,
+        "population": 9430,
+        "no_vehicle_far": 379,
+        "rate_pct": 18.68,
+        "pop_share_far_pct": 50.46
+      },
+      {
+        "county": "Petersburg city",
+        "state": "Virginia",
+        "st": "VA",
+        "households": 13634,
+        "population": 32420,
+        "no_vehicle_far": 1716,
+        "rate_pct": 12.59,
+        "pop_share_far_pct": 52.56
+      },
+      {
+        "county": "Daviess County",
+        "state": "Indiana",
+        "st": "IN",
+        "households": 11329,
+        "population": 31648,
+        "no_vehicle_far": 1246,
+        "rate_pct": 11.0,
+        "pop_share_far_pct": 59.45
+      }
+    ]
+  },
+  "concentration": {
+    "half": {
+      "national_total": 4722832,
+      "top_n": {
+        "10": {
+          "by_count_households": 460025,
+          "by_count_share_pct": 9.74,
+          "by_rate_households": 11940,
+          "by_rate_share_pct": 0.25,
+          "counties_in_both": 0,
+          "by_count_median_households": 779355,
+          "by_rate_median_households": 1974
+        },
+        "25": {
+          "by_count_households": 815372,
+          "by_count_share_pct": 17.26,
+          "by_rate_households": 26184,
+          "by_rate_share_pct": 0.55,
+          "counties_in_both": 0,
+          "by_count_median_households": 580688,
+          "by_rate_median_households": 3065
+        },
+        "50": {
+          "by_count_households": 1244341,
+          "by_count_share_pct": 26.35,
+          "by_rate_households": 42476,
+          "by_rate_share_pct": 0.9,
+          "counties_in_both": 0,
+          "by_count_median_households": 480467,
+          "by_rate_median_households": 3599
+        },
+        "100": {
+          "by_count_households": 1798021,
+          "by_count_share_pct": 38.07,
+          "by_rate_households": 136707,
+          "by_rate_share_pct": 2.89,
+          "counties_in_both": 2,
+          "by_count_median_households": 324191,
+          "by_rate_median_households": 4520,
+          "in_both_names": [
+            "Baltimore city, MD",
+            "St. Louis city, MO"
+          ]
+        },
+        "300": {
+          "by_count_households": 2859517,
+          "by_count_share_pct": 60.55,
+          "by_rate_households": 395808,
+          "by_rate_share_pct": 8.38,
+          "counties_in_both": 19,
+          "by_count_median_households": 162988,
+          "by_rate_median_households": 6862
+        }
+      },
+      "counties_holding_half": 182,
+      "counties_holding_half_pct_of_counties": 5.79,
+      "counties_needed_for_half_if_ranked_by_rate": 1373
+    },
+    "1": {
+      "national_total": 2080499,
+      "top_n": {
+        "10": {
+          "by_count_households": 103989,
+          "by_count_share_pct": 5.0,
+          "by_rate_households": 13207,
+          "by_rate_share_pct": 0.63,
+          "counties_in_both": 0,
+          "by_count_median_households": 571446,
+          "by_rate_median_households": 2068
+        },
+        "25": {
+          "by_count_households": 214213,
+          "by_count_share_pct": 10.3,
+          "by_rate_households": 21373,
+          "by_rate_share_pct": 1.03,
+          "counties_in_both": 0,
+          "by_count_median_households": 499922,
+          "by_rate_median_households": 2815
+        },
+        "50": {
+          "by_count_households": 344445,
+          "by_count_share_pct": 16.56,
+          "by_rate_households": 38444,
+          "by_rate_share_pct": 1.85,
+          "counties_in_both": 0,
+          "by_count_median_households": 371277,
+          "by_rate_median_households": 3476
+        },
+        "100": {
+          "by_count_households": 534844,
+          "by_count_share_pct": 25.71,
+          "by_rate_households": 67272,
+          "by_rate_share_pct": 3.23,
+          "counties_in_both": 1,
+          "by_count_median_households": 261693,
+          "by_rate_median_households": 4284,
+          "in_both_names": [
+            "Holmes County, OH"
+          ]
+        },
+        "300": {
+          "by_count_households": 972998,
+          "by_count_share_pct": 46.77,
+          "by_rate_households": 185727,
+          "by_rate_share_pct": 8.93,
+          "counties_in_both": 19,
+          "by_count_median_households": 125096,
+          "by_rate_median_households": 5646
+        }
+      },
+      "counties_holding_half": 346,
+      "counties_holding_half_pct_of_counties": 11.01,
+      "counties_needed_for_half_if_ranked_by_rate": 1648
+    },
+    "10": {
+      "national_total": 97425,
+      "top_n": {
+        "10": {
+          "by_count_households": 10967,
+          "by_count_share_pct": 11.26,
+          "by_rate_households": 5808,
+          "by_rate_share_pct": 5.96,
+          "counties_in_both": 3,
+          "by_count_median_households": 29215,
+          "by_rate_median_households": 1832,
+          "in_both_names": [
+            "Bethel Census Area, AK",
+            "Yukon-Koyukuk Census Area, AK",
+            "Northwest Arctic Borough, AK"
+          ]
+        },
+        "25": {
+          "by_count_households": 16537,
+          "by_count_share_pct": 16.97,
+          "by_rate_households": 8888,
+          "by_rate_share_pct": 9.12,
+          "counties_in_both": 8,
+          "by_count_median_households": 21968,
+          "by_rate_median_households": 1550
+        },
+        "50": {
+          "by_count_households": 22936,
+          "by_count_share_pct": 23.54,
+          "by_rate_households": 12564,
+          "by_rate_share_pct": 12.9,
+          "counties_in_both": 17,
+          "by_count_median_households": 14783,
+          "by_rate_median_households": 1236
+        },
+        "100": {
+          "by_count_households": 31651,
+          "by_count_share_pct": 32.49,
+          "by_rate_households": 18747,
+          "by_rate_share_pct": 19.24,
+          "counties_in_both": 32,
+          "by_count_median_households": 11549,
+          "by_rate_median_households": 1588
+        },
+        "300": {
+          "by_count_households": 52159,
+          "by_count_share_pct": 53.54,
+          "by_rate_households": 36063,
+          "by_rate_share_pct": 37.02,
+          "counties_in_both": 138,
+          "by_count_median_households": 10111,
+          "by_rate_median_households": 2647
+        }
+      },
+      "counties_holding_half": 258,
+      "counties_holding_half_pct_of_counties": 8.21,
+      "counties_needed_for_half_if_ranked_by_rate": 505
+    },
+    "20": {
+      "national_total": 16213,
+      "top_n": {
+        "10": {
+          "by_count_households": 7245,
+          "by_count_share_pct": 44.69,
+          "by_rate_households": 4982,
+          "by_rate_share_pct": 30.73,
+          "counties_in_both": 4,
+          "by_count_median_households": 15583,
+          "by_rate_median_households": 1832
+        },
+        "25": {
+          "by_count_households": 10114,
+          "by_count_share_pct": 62.38,
+          "by_rate_households": 5732,
+          "by_rate_share_pct": 35.35,
+          "counties_in_both": 11,
+          "by_count_median_households": 7014,
+          "by_rate_median_households": 836
+        },
+        "50": {
+          "by_count_households": 12154,
+          "by_count_share_pct": 74.96,
+          "by_rate_households": 9210,
+          "by_rate_share_pct": 56.81,
+          "counties_in_both": 21,
+          "by_count_median_households": 9396,
+          "by_rate_median_households": 853
+        },
+        "100": {
+          "by_count_households": 13849,
+          "by_count_share_pct": 85.42,
+          "by_rate_households": 11669,
+          "by_rate_share_pct": 71.97,
+          "counties_in_both": 58,
+          "by_count_median_households": 5210,
+          "by_rate_median_households": 1157
+        },
+        "300": {
+          "by_count_households": 15851,
+          "by_count_share_pct": 97.77,
+          "by_rate_households": 14617,
+          "by_rate_share_pct": 90.16,
+          "counties_in_both": 238,
+          "by_count_median_households": 4074,
+          "by_rate_median_households": 2272
+        }
+      },
+      "counties_holding_half": 13,
+      "counties_holding_half_pct_of_counties": 0.41,
+      "counties_needed_for_half_if_ranked_by_rate": 43
+    }
+  },
+  "thresholds": {
+    "half": {
+      "top5_states_by_rate": [
+        {
+          "st": "DC",
+          "rate_pct": 8.83,
+          "no_vehicle_far": 23539
+        },
+        {
+          "st": "AK",
+          "rate_pct": 6.98,
+          "no_vehicle_far": 18020
+        },
+        {
+          "st": "WV",
+          "rate_pct": 6.67,
+          "no_vehicle_far": 50921
+        },
+        {
+          "st": "LA",
+          "rate_pct": 5.75,
+          "no_vehicle_far": 99428
+        },
+        {
+          "st": "KY",
+          "rate_pct": 5.72,
+          "no_vehicle_far": 98438
+        }
+      ],
+      "top5_states_by_count": [
+        {
+          "st": "TX",
+          "no_vehicle_far": 315211,
+          "share_of_national_pct": 6.67
+        },
+        {
+          "st": "CA",
+          "no_vehicle_far": 301830,
+          "share_of_national_pct": 6.39
+        },
+        {
+          "st": "FL",
+          "no_vehicle_far": 274913,
+          "share_of_national_pct": 5.82
+        },
+        {
+          "st": "PA",
+          "no_vehicle_far": 268047,
+          "share_of_national_pct": 5.68
+        },
+        {
+          "st": "OH",
+          "no_vehicle_far": 245317,
+          "share_of_national_pct": 5.19
+        }
+      ],
+      "top5_counties_by_count": [
+        {
+          "county": "Cook County",
+          "state": "Illinois",
+          "st": "IL",
+          "households": 1966356,
+          "population": 5194675,
+          "no_vehicle_far": 83246,
+          "rate_pct": 4.23,
+          "pop_share_far_pct": 39.12
+        },
+        {
+          "county": "Los Angeles County",
+          "state": "California",
+          "st": "CA",
+          "households": 3241204,
+          "population": 9818605,
+          "no_vehicle_far": 70754,
+          "rate_pct": 2.18,
+          "pop_share_far_pct": 37.65
+        },
+        {
+          "county": "Wayne County",
+          "state": "Michigan",
+          "st": "MI",
+          "households": 702749,
+          "population": 1820584,
+          "no_vehicle_far": 47978,
+          "rate_pct": 6.83,
+          "pop_share_far_pct": 58.1
+        },
+        {
+          "county": "Maricopa County",
+          "state": "Arizona",
+          "st": "AZ",
+          "households": 1411583,
+          "population": 3817117,
+          "no_vehicle_far": 47353,
+          "rate_pct": 3.35,
+          "pop_share_far_pct": 65.43
+        },
+        {
+          "county": "Harris County",
+          "state": "Texas",
+          "st": "TX",
+          "households": 1435155,
+          "population": 4092459,
+          "no_vehicle_far": 42521,
+          "rate_pct": 2.96,
+          "pop_share_far_pct": 60.28
+        }
+      ],
+      "top5_counties_by_rate": [
+        {
+          "county": "Kusilvak Census Area",
+          "state": "Alaska",
+          "st": "AK",
+          "households": 1745,
+          "population": 7459,
+          "no_vehicle_far": 1196,
+          "rate_pct": 68.54,
+          "pop_share_far_pct": 78.5
+        },
+        {
+          "county": "Bethel Census Area",
+          "state": "Alaska",
+          "st": "AK",
+          "households": 4651,
+          "population": 17013,
+          "no_vehicle_far": 2403,
+          "rate_pct": 51.67,
+          "pop_share_far_pct": 86.59
+        },
+        {
+          "county": "Yukon-Koyukuk Census Area",
+          "state": "Alaska",
+          "st": "AK",
+          "households": 2217,
+          "population": 5588,
+          "no_vehicle_far": 1049,
+          "rate_pct": 47.32,
+          "pop_share_far_pct": 93.45
+        },
+        {
+          "county": "Lake and Peninsula Borough",
+          "state": "Alaska",
+          "st": "AK",
+          "households": 553,
+          "population": 1631,
+          "no_vehicle_far": 259,
+          "rate_pct": 46.84,
+          "pop_share_far_pct": 100.0
+        },
+        {
+          "county": "Northwest Arctic Borough",
+          "state": "Alaska",
+          "st": "AK",
+          "households": 1919,
+          "population": 7523,
+          "no_vehicle_far": 858,
+          "rate_pct": 44.71,
+          "pop_share_far_pct": 64.56
+        }
+      ],
+      "states_with_zero": 0
+    },
+    "10": {
+      "top5_states_by_rate": [
+        {
+          "st": "AK",
+          "rate_pct": 2.55,
+          "no_vehicle_far": 6592
+        },
+        {
+          "st": "NM",
+          "rate_pct": 0.55,
+          "no_vehicle_far": 4316
+        },
+        {
+          "st": "MS",
+          "rate_pct": 0.46,
+          "no_vehicle_far": 5087
+        },
+        {
+          "st": "SD",
+          "rate_pct": 0.44,
+          "no_vehicle_far": 1419
+        },
+        {
+          "st": "ND",
+          "rate_pct": 0.4,
+          "no_vehicle_far": 1120
+        }
+      ],
+      "top5_states_by_count": [
+        {
+          "st": "AZ",
+          "no_vehicle_far": 6898,
+          "share_of_national_pct": 7.08
+        },
+        {
+          "st": "TX",
+          "no_vehicle_far": 6813,
+          "share_of_national_pct": 6.99
+        },
+        {
+          "st": "AK",
+          "no_vehicle_far": 6592,
+          "share_of_national_pct": 6.77
+        },
+        {
+          "st": "MS",
+          "no_vehicle_far": 5087,
+          "share_of_national_pct": 5.22
+        },
+        {
+          "st": "NM",
+          "no_vehicle_far": 4316,
+          "share_of_national_pct": 4.43
+        }
+      ],
+      "top5_counties_by_count": [
+        {
+          "county": "Bethel Census Area",
+          "state": "Alaska",
+          "st": "AK",
+          "households": 4651,
+          "population": 17013,
+          "no_vehicle_far": 1826,
+          "rate_pct": 39.26,
+          "pop_share_far_pct": 51.41
+        },
+        {
+          "county": "Apache County",
+          "state": "Arizona",
+          "st": "AZ",
+          "households": 22771,
+          "population": 71518,
+          "no_vehicle_far": 1657,
+          "rate_pct": 7.28,
+          "pop_share_far_pct": 52.43
+        },
+        {
+          "county": "Navajo County",
+          "state": "Arizona",
+          "st": "AZ",
+          "households": 35658,
+          "population": 107449,
+          "no_vehicle_far": 1498,
+          "rate_pct": 4.2,
+          "pop_share_far_pct": 30.44
+        },
+        {
+          "county": "McKinley County",
+          "state": "New Mexico",
+          "st": "NM",
+          "households": 21968,
+          "population": 71492,
+          "no_vehicle_far": 1408,
+          "rate_pct": 6.41,
+          "pop_share_far_pct": 46.1
+        },
+        {
+          "county": "Yukon-Koyukuk Census Area",
+          "state": "Alaska",
+          "st": "AK",
+          "households": 2217,
+          "population": 5588,
+          "no_vehicle_far": 1013,
+          "rate_pct": 45.69,
+          "pop_share_far_pct": 89.57
+        }
+      ],
+      "top5_counties_by_rate": [
+        {
+          "county": "Lake and Peninsula Borough",
+          "state": "Alaska",
+          "st": "AK",
+          "households": 553,
+          "population": 1631,
+          "no_vehicle_far": 259,
+          "rate_pct": 46.84,
+          "pop_share_far_pct": 100.0
+        },
+        {
+          "county": "Yukon-Koyukuk Census Area",
+          "state": "Alaska",
+          "st": "AK",
+          "households": 2217,
+          "population": 5588,
+          "no_vehicle_far": 1013,
+          "rate_pct": 45.69,
+          "pop_share_far_pct": 89.57
+        },
+        {
+          "county": "Bethel Census Area",
+          "state": "Alaska",
+          "st": "AK",
+          "households": 4651,
+          "population": 17013,
+          "no_vehicle_far": 1826,
+          "rate_pct": 39.26,
+          "pop_share_far_pct": 51.41
+        },
+        {
+          "county": "Northwest Arctic Borough",
+          "state": "Alaska",
+          "st": "AK",
+          "households": 1919,
+          "population": 7523,
+          "no_vehicle_far": 653,
+          "rate_pct": 34.03,
+          "pop_share_far_pct": 45.65
+        },
+        {
+          "county": "Hoonah-Angoon Census Area",
+          "state": "Alaska",
+          "st": "AK",
+          "households": 913,
+          "population": 2150,
+          "no_vehicle_far": 279,
+          "rate_pct": 30.56,
+          "pop_share_far_pct": 99.4
+        }
+      ],
+      "states_with_zero": 2
+    },
+    "20": {
+      "top5_states_by_rate": [
+        {
+          "st": "AK",
+          "rate_pct": 2.13,
+          "no_vehicle_far": 5502
+        },
+        {
+          "st": "NM",
+          "rate_pct": 0.26,
+          "no_vehicle_far": 2049
+        },
+        {
+          "st": "AZ",
+          "rate_pct": 0.14,
+          "no_vehicle_far": 3422
+        },
+        {
+          "st": "MT",
+          "rate_pct": 0.13,
+          "no_vehicle_far": 545
+        },
+        {
+          "st": "ND",
+          "rate_pct": 0.11,
+          "no_vehicle_far": 316
+        }
+      ],
+      "top5_states_by_count": [
+        {
+          "st": "AK",
+          "no_vehicle_far": 5502,
+          "share_of_national_pct": 33.94
+        },
+        {
+          "st": "AZ",
+          "no_vehicle_far": 3422,
+          "share_of_national_pct": 21.11
+        },
+        {
+          "st": "NM",
+          "no_vehicle_far": 2049,
+          "share_of_national_pct": 12.64
+        },
+        {
+          "st": "TX",
+          "no_vehicle_far": 694,
+          "share_of_national_pct": 4.28
+        },
+        {
+          "st": "CA",
+          "no_vehicle_far": 673,
+          "share_of_national_pct": 4.15
+        }
+      ],
+      "top5_counties_by_count": [
+        {
+          "county": "Bethel Census Area",
+          "state": "Alaska",
+          "st": "AK",
+          "households": 4651,
+          "population": 17013,
+          "no_vehicle_far": 1473,
+          "rate_pct": 31.67,
+          "pop_share_far_pct": 41.89
+        },
+        {
+          "county": "Yukon-Koyukuk Census Area",
+          "state": "Alaska",
+          "st": "AK",
+          "households": 2217,
+          "population": 5588,
+          "no_vehicle_far": 1013,
+          "rate_pct": 45.69,
+          "pop_share_far_pct": 89.57
+        },
+        {
+          "county": "Navajo County",
+          "state": "Arizona",
+          "st": "AZ",
+          "households": 35658,
+          "population": 107449,
+          "no_vehicle_far": 914,
+          "rate_pct": 2.56,
+          "pop_share_far_pct": 14.97
+        },
+        {
+          "county": "Apache County",
+          "state": "Arizona",
+          "st": "AZ",
+          "households": 22771,
+          "population": 71518,
+          "no_vehicle_far": 772,
+          "rate_pct": 3.39,
+          "pop_share_far_pct": 24.84
+        },
+        {
+          "county": "McKinley County",
+          "state": "New Mexico",
+          "st": "NM",
+          "households": 21968,
+          "population": 71492,
+          "no_vehicle_far": 683,
+          "rate_pct": 3.11,
+          "pop_share_far_pct": 22.51
+        }
+      ],
+      "top5_counties_by_rate": [
+        {
+          "county": "Lake and Peninsula Borough",
+          "state": "Alaska",
+          "st": "AK",
+          "households": 553,
+          "population": 1631,
+          "no_vehicle_far": 259,
+          "rate_pct": 46.84,
+          "pop_share_far_pct": 99.94
+        },
+        {
+          "county": "Yukon-Koyukuk Census Area",
+          "state": "Alaska",
+          "st": "AK",
+          "households": 2217,
+          "population": 5588,
+          "no_vehicle_far": 1013,
+          "rate_pct": 45.69,
+          "pop_share_far_pct": 89.57
+        },
+        {
+          "county": "Bethel Census Area",
+          "state": "Alaska",
+          "st": "AK",
+          "households": 4651,
+          "population": 17013,
+          "no_vehicle_far": 1473,
+          "rate_pct": 31.67,
+          "pop_share_far_pct": 41.89
+        },
+        {
+          "county": "Hoonah-Angoon Census Area",
+          "state": "Alaska",
+          "st": "AK",
+          "households": 913,
+          "population": 2150,
+          "no_vehicle_far": 270,
+          "rate_pct": 29.57,
+          "pop_share_far_pct": 95.21
+        },
+        {
+          "county": "Northwest Arctic Borough",
+          "state": "Alaska",
+          "st": "AK",
+          "households": 1919,
+          "population": 7523,
+          "no_vehicle_far": 542,
+          "rate_pct": 28.24,
+          "pop_share_far_pct": 36.61
+        }
+      ],
+      "states_with_zero": 15
+    }
+  },
+  "alaska": {
+    "counties": 29,
+    "rate_1mi_min": 0.69,
+    "rate_1mi_max": 54.56,
+    "share_of_national_pct": {
+      "half": 0.38,
+      "1": 0.62,
+      "10": 6.77,
+      "20": 33.94
+    },
+    "no_vehicle_far": {
+      "half": 18020,
+      "1": 12859,
+      "10": 6592,
+      "20": 5502
+    },
+    "share_of_us_households_pct": 0.22
+  },
+  "named_counties": {
+    "holmes_oh": {
+      "county": "Holmes County",
+      "state": "Ohio",
+      "st": "OH",
+      "households": 12554,
+      "population": 42366,
+      "no_vehicle_far": 3269,
+      "rate_pct": 26.04,
+      "pop_share_far_pct": 85.37,
+      "rank_by_rate": 9,
+      "rank_by_count": 99,
+      "no_vehicle_far_10mi": 0
+    },
+    "lagrange_in": {
+      "county": "LaGrange County",
+      "state": "Indiana",
+      "st": "IN",
+      "households": 11598,
+      "population": 37128,
+      "no_vehicle_far": 2788,
+      "rate_pct": 24.04,
+      "pop_share_far_pct": 85.42,
+      "rank_by_rate": 10,
+      "rank_by_count": 131,
+      "no_vehicle_far_10mi": 0
+    },
+    "lancaster_pa": {
+      "county": "Lancaster County",
+      "state": "Pennsylvania",
+      "st": "PA",
+      "households": 193602,
+      "population": 519445,
+      "no_vehicle_far": 9337,
+      "rate_pct": 4.82,
+      "pop_share_far_pct": 48.55,
+      "rank_by_rate": 482,
+      "rank_by_count": 8,
+      "no_vehicle_far_10mi": 0
+    },
+    "maricopa_az": {
+      "county": "Maricopa County",
+      "state": "Arizona",
+      "st": "AZ",
+      "households": 1411583,
+      "population": 3817117,
+      "no_vehicle_far": 13735,
+      "rate_pct": 0.97,
+      "pop_share_far_pct": 23.66,
+      "rank_by_rate": 2813,
+      "rank_by_count": 1,
+      "no_vehicle_far_10mi": 239
+    },
+    "mcdowell_wv": {
+      "county": "McDowell County",
+      "state": "West Virginia",
+      "st": "WV",
+      "households": 9176,
+      "population": 22113,
+      "no_vehicle_far": 1172,
+      "rate_pct": 12.77,
+      "pop_share_far_pct": 85.39,
+      "rank_by_rate": 19,
+      "rank_by_count": 436,
+      "no_vehicle_far_10mi": 47
+    },
+    "petersburg_va": {
+      "county": "Petersburg city",
+      "state": "Virginia",
+      "st": "VA",
+      "households": 13634,
+      "population": 32420,
+      "no_vehicle_far": 1716,
+      "rate_pct": 12.59,
+      "pop_share_far_pct": 52.56,
+      "rank_by_rate": 22,
+      "rank_by_count": 266,
+      "no_vehicle_far_10mi": 0
+    },
+    "los_angeles_ca": {
+      "county": "Los Angeles County",
+      "state": "California",
+      "st": "CA",
+      "households": 3241204,
+      "population": 9818605,
+      "no_vehicle_far": 7481,
+      "rate_pct": 0.23,
+      "pop_share_far_pct": 7.23,
+      "rank_by_rate": 3102,
+      "rank_by_count": 15,
+      "no_vehicle_far_10mi": 27
+    },
+    "new_york_ny": {
+      "county": "New York County",
+      "state": "New York",
+      "st": "NY",
+      "households": 763846,
+      "population": 1585873,
+      "no_vehicle_far": 0,
+      "rate_pct": 0.0,
+      "pop_share_far_pct": 0.0,
+      "rank_by_rate": 3124,
+      "rank_by_count": 3124,
+      "no_vehicle_far_10mi": 0
+    }
+  }
+}

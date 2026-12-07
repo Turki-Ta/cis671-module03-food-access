@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# 47 MB ERS tract file, used only for the release check in scripts/prep_data.py.
+# See inputs/README.md for where to download it.
+inputs/ers_lram2019/*.csv
+
+# Page images rendered from the PDF while checking its layout
+report/pages/
+report/preview/
+report/*.tmp.png
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

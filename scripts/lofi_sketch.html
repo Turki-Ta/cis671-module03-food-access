@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lo-fi sketches, CIS 671 Module 3</title>
+<style>
+  html, body { margin: 0; background: #faf8f3; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="page"></canvas>
+<script>
+/*
+  lofi_sketch.html
+  The two low-fidelity sketches for the report, drawn on a canvas:
+    ?v=1  first design (Step 4)        ?v=2  redesign (Step 7)
+
+  Everything is a placeholder. Dots, bars and curves come from a seeded random generator and a
+  few hand-picked positions; no data file is read. scripts/make_wireframes.py opens this page in
+  headless Chromium and saves the canvas as a PNG.
+
+  The pen: every line is a short list of points that gets a little wobble, is smoothed, and is
+  then filled as a ribbon whose width follows a fake pressure curve. Most lines are drawn twice,
+  slightly apart and a little too long, the way a quick stylus stroke overshoots a corner.
+*/
+"use strict";
+
+const W = 1400, H = 880, DPR = 2;
+const PAPER = "#faf8f3", INK = "#2a313d", RED = "#b8473d";
+const VERSION = new URLSearchParams(location.search).get("v") === "2" ? 2 : 1;
+
+const canvas = document.getElementById("page");
+canvas.width = W * DPR;
+canvas.height = H * DPR;
+canvas.style.width = W + "px";
+canvas.style.height = H + "px";
+const ctx = canvas.getContext("2d");
+ctx.scale(DPR, DPR);
+
+// ---------------------------------------------------------------- seeded randomness
+let seed = VERSION === 1 ? 4107 : 9253;
+function rand() {                       // mulberry32
+  seed = (seed + 0x6D2B79F5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+const rr = (a, b) => a + (b - a) * rand();
+const gauss = () => (rand() + rand() + rand() + rand() - 2) * 1.73;   // roughly N(0, 1)
+
+// ---------------------------------------------------------------- handwriting font
+// Canvas silently falls back to a default face when a font is missing, so compare text widths
+// with and without the candidate in front of three generic families.
+function fontInstalled(name) {
+  const probe = "mmmmmmmmmlli 0123 The quick brown fox";
+  return ["monospace", "serif", "sans-serif"].some((generic) => {
+    ctx.font = `40px ${generic}`;
+    const plain = ctx.measureText(probe).width;
+    ctx.font = `40px "${name}", ${generic}`;
+    return Math.abs(ctx.measureText(probe).width - plain) > 0.5;
+  });
+}
+const HAND_NAME = ["Ink Free", "Segoe Print"].find(fontInstalled) || null;
+const HAND = HAND_NAME ? `"${HAND_NAME}"` : "cursive";
+
+// ---------------------------------------------------------------- pen
+function smooth(pts, step = 2.5) {      // Catmull-Rom through the points, sampled densely
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const n = Math.max(1, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / step));
+    for (let k = 0; k < n; k++) {
+      const t = k / n, t2 = t * t, t3 = t2 * t;
+      out.push([0, 1].map((c) => 0.5 * (2 * p1[c] + (p2[c] - p0[c]) * t
+        + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2 + (3 * p1[c] - p0[c] - 3 * p2[c] + p3[c]) * t3)));
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+
+function ink(pts, o = {}) {             // one pass of the pen
+  const width = o.width ?? 2.1, taper = o.taper ?? true;
+  const d = smooth(pts), n = d.length;
+  if (n < 2) return;
+  const phase = rr(0, 6.28), freq = rr(4, 9);
+  const left = [], right = [];
+  for (let i = 0; i < n; i++) {
+    const a = d[Math.max(0, i - 1)], b = d[Math.min(n - 1, i + 1)];
+    let nx = a[1] - b[1], ny = b[0] - a[0];
+    const m = Math.hypot(nx, ny) || 1;
+    nx /= m; ny /= m;
+    let p = 1 + 0.14 * Math.sin(phase + (i / n) * freq);                  // slow pressure drift
+    if (taper) p *= Math.min(1, 0.45 + i * 0.16) * Math.min(1, 0.35 + (n - 1 - i) * 0.2);
+    const half = (width * p) / 2;
+    left.push([d[i][0] + nx * half, d[i][1] + ny * half]);
+    right.push([d[i][0] - nx * half, d[i][1] - ny * half]);
+  }
+  ctx.globalAlpha = o.alpha ?? 0.9;
+  ctx.fillStyle = o.color ?? INK;
+  ctx.beginPath();
+  ctx.moveTo(left[0][0], left[0][1]);
+  for (let i = 1; i < n; i++) ctx.lineTo(left[i][0], left[i][1]);
+  for (let i = n - 1; i >= 0; i--) ctx.lineTo(right[i][0], right[i][1]);
+  ctx.closePath();
+  ctx.fill();
+  ctx.globalAlpha = 1;
+}
+
+function wobble(a, b, amp) {            // a nearly straight path from a to b
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+  const nx = -(b[1] - a[1]) / L, ny = (b[0] - a[0]) / L;
+  const k = Math.max(1, Math.round(L / 70));
+  const bow = gauss() * Math.min(4.5, L * 0.007);
+  const pts = [];
+  for (let i = 0; i <= k + 1; i++) {
+    const t = i / (k + 1);
+    const off = bow * 4 * t * (1 - t) + (i > 0 && i <= k ? gauss() * amp : 0);
+    pts.push([a[0] + (b[0] - a[0]) * t + nx * off, a[1] + (b[1] - a[1]) * t + ny * off]);
+  }
+  return pts;
+}
+
+function line(x1, y1, x2, y2, o = {}) {
+  const over = o.over ?? 4, jit = o.jit ?? 1.3, passes = o.passes ?? 2;
+  const L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L;
+  for (let p = 0; p < passes; p++) {
+    const e1 = rr(-over * 0.3, over), e2 = rr(-over * 0.3, over);
+    const a = [x1 - ux * e1 + gauss() * jit, y1 - uy * e1 + gauss() * jit];
+    const b = [x2 + ux * e2 + gauss() * jit, y2 + uy * e2 + gauss() * jit];
+    ink(wobble(a, b, o.amp ?? 0.9), { ...o, alpha: (o.alpha ?? 0.9) * (p ? 0.5 : 1), width: (o.width ?? 2.1) * (p ? 0.85 : 1) });
+  }
+}
+
+function box(x, y, w, h, o = {}) {      // four separate strokes, corners a little off
+  const j = o.skew ?? 2.5;
+  const c = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]].map(([px, py]) => [px + gauss() * j, py + gauss() * j]);
+  for (let i = 0; i < 4; i++) line(c[i][0], c[i][1], c[(i + 1) % 4][0], c[(i + 1) % 4][1], o);
+}
+
+function dashLine(x1, y1, x2, y2, o = {}) {
+  const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L;
+  let d = rr(0, 4);
+  while (d < L - 4) {
+    const len = Math.min(rr(9, 15), L - d);
+    line(x1 + ux * d, y1 + uy * d, x1 + ux * (d + len), y1 + uy * (d + len), { passes: 1, over: 0.5, jit: 0.8, amp: 0.2, width: 1.9, ...o });
+    d += len + rr(5, 9);
+  }
+}
+function dashBox(x, y, w, h, o = {}) {
+  const c = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]].map(([px, py]) => [px + gauss() * 2, py + gauss() * 2]);
+  for (let i = 0; i < 4; i++) dashLine(c[i][0], c[i][1], c[(i + 1) % 4][0], c[(i + 1) % 4][1], o);
+}
+
+function loop(cx, cy, rx, ry = rx, o = {}) {      // a circle that does not quite close
+  const start = rr(0, 6.28), sweep = 6.28 + rr(0.3, 0.8), k = Math.max(12, Math.round((rx + ry) * 0.7));
+  const drift = rr(-0.07, 0.07), tilt = rr(-0.4, 0.4), squash = rr(0.93, 1.07);
+  const pts = [];
+  for (let i = 0; i <= k; i++) {
+    const t = i / k, a = start + sweep * t, r = 1 + drift * t + gauss() * 0.012;
+    const px = Math.cos(a) * rx * r * squash, py = (Math.sin(a) * ry * r) / squash;
+    pts.push([cx + px * Math.cos(tilt) - py * Math.sin(tilt), cy + px * Math.sin(tilt) + py * Math.cos(tilt)]);
+  }
+  ink(pts, { width: 2, ...o });
+}
+
+function dot(x, y, r = 2.8, o = {}) {   // a tap of the pen
+  ctx.globalAlpha = o.alpha ?? 0.9;
+  ctx.fillStyle = o.color ?? INK;
+  ctx.beginPath();
+  ctx.ellipse(x + gauss() * 0.4, y + gauss() * 0.4, r * rr(0.85, 1.2), r * rr(0.8, 1.1), rr(0, 3.14), 0, 6.2832);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+}
+
+function scribble(x, y, w, o = {}) {    // wavy stand-in for a line of text, broken into "words"
+  const h = o.h ?? 6;
+  let cx = x;
+  while (cx < x + w - 10) {
+    const wl = Math.min(rr(26, 62), x + w - cx);
+    const n = Math.max(3, Math.round(wl / 5.5)), pts = [];
+    for (let i = 0; i <= n; i++) {
+      pts.push([cx + (wl * i) / n + gauss() * 0.8, y + (i % 2 ? -1 : 1) * h * rr(0.3, 0.62) + gauss() * 0.5]);
+    }
+    ink(pts, { width: o.width ?? 1.7, alpha: o.alpha ?? 0.75, color: o.color });
+    cx += wl + rr(7, 13);
+  }
+}
+
+function hatch(x, y, w, h, o = {}) {    // loose diagonal shading inside a box
+  const gap = o.gap ?? 8;
+  for (let d = -h + rr(0, gap); d < w; d += gap * rr(0.75, 1.3)) {
+    const t0 = Math.max(0, -d / h), t1 = Math.min(1, (w - d) / h);
+    if (t1 - t0 < 0.15) continue;
+    line(x + d + h * t0, y + h - h * t0, x + d + h * t1, y + h - h * t1,
+         { passes: 1, over: 1.5, jit: 0.9, amp: 0.3, width: o.width ?? 1.3, alpha: o.alpha ?? 0.3, color: o.color });
+  }
+}
+
+function swipe(x, y, len, o = {}) {     // one pull of a marker: wide, flat, see-through
+  const width = o.width ?? 8;
+  for (const [k, a] of [[1, 0.5], [0.7, 0.28]]) {
+    ink([[x + rr(-1.5, 1), y + rr(-0.9, 0.9)], [x + len * rr(0.4, 0.6), y + rr(-1, 1)], [x + len + rr(-2.5, 2.5), y + rr(-0.9, 0.9)]],
+        { color: o.color ?? RED, width: width * k, alpha: (o.alpha ?? 1) * a, taper: false });
+  }
+}
+
+function arrow(x1, y1, x2, y2, o = {}) {          // curved shaft, two flicks for the head
+  const bend = o.bend ?? rr(-0.2, 0.2);
+  const mx = (x1 + x2) / 2 - (y2 - y1) * bend, my = (y1 + y2) / 2 + (x2 - x1) * bend;
+  const pts = [];
+  for (let i = 0; i <= 6; i++) {
+    const t = i / 6, u = 1 - t, j = i > 0 && i < 6 ? 0.7 : 0;
+    pts.push([u * u * x1 + 2 * u * t * mx + t * t * x2 + gauss() * j, u * u * y1 + 2 * u * t * my + t * t * y2 + gauss() * j]);
+  }
+  ink(pts, { width: 2, ...o });
+  if (rand() < 0.6) ink(pts.map(([px, py]) => [px + gauss() * 0.8, py + gauss() * 0.8]), { width: 1.5, ...o, alpha: 0.4 });
+  const back = Math.atan2(my - y2, mx - x2);
+  for (const side of [-1, 1]) {
+    const a = back + side * rr(0.36, 0.56), l = rr(11, 15);
+    ink([[x2, y2], [x2 + Math.cos(a) * l * 0.5 + gauss() * 0.5, y2 + Math.sin(a) * l * 0.5 + gauss() * 0.5], [x2 + Math.cos(a) * l, y2 + Math.sin(a) * l]],
+        { width: 2, ...o });
+  }
+}
+
+// ---------------------------------------------------------------- lettering
+const texts = [];                       // bounding boxes of everything written, for the overlap report
+
+function write(x, y, str, o = {}) {
+  const size = (o.size ?? 21) * rr(0.97, 1.04);
+  const ang = ((o.angle ?? rr(-1.2, 1.2)) * Math.PI) / 180;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(ang);
+  ctx.font = `${size.toFixed(1)}px ${HAND}`;
+  ctx.textBaseline = "alphabetic";
+  ctx.lineJoin = "round";
+  ctx.fillStyle = ctx.strokeStyle = o.color ?? INK;
+  ctx.lineWidth = o.heavy ? 1 : 0.5;    // a thin outline gives the letters the weight of the pen
+  ctx.globalAlpha = o.alpha ?? 0.95;
+  const full = ctx.measureText(str).width, space = ctx.measureText(" ").width;
+  const x0 = o.align === "center" ? -full / 2 : o.align === "right" ? -full : 0;
+  let cx = x0;
+  for (const word of str.split(" ")) {  // word by word, so the baseline wanders a little
+    const dy = gauss() * 0.6;
+    ctx.fillText(word, cx, dy);
+    ctx.strokeText(word, cx, dy);
+    cx += ctx.measureText(word).width + space;
+  }
+  ctx.restore();
+  ctx.globalAlpha = 1;
+  const corners = [[x0, -size * 0.78], [x0 + full, -size * 0.78], [x0 + full, size * 0.24], [x0, size * 0.24]]
+    .map(([px, py]) => [x + px * Math.cos(ang) - py * Math.sin(ang), y + px * Math.sin(ang) + py * Math.cos(ang)]);
+  const xs = corners.map((c) => c[0]), ys = corners.map((c) => c[1]);
+  texts.push({ s: str, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) });
+  return full;
+}
+
+function note(x, y, lines, o = {}) {    // a few lines written as one slightly tilted block
+  const size = o.size ?? 23, lh = size * 1.2, tilt = o.tilt ?? rr(-1.5, 1.5), t = (tilt * Math.PI) / 180;
+  lines.forEach((s, i) => write(x - Math.sin(t) * lh * i + rr(-1.5, 1.5), y + Math.cos(t) * lh * i, s,
+                                { ...o, size, angle: tilt + rr(-0.4, 0.4) }));
+}
+
+function tag(x, y, n, color = INK) {    // circled number next to a note
+  loop(x, y, 13, 12.5, { width: 2, color });
+  write(x, y + 7, String(n), { size: 20, align: "center", angle: 0, color, heavy: true });
+}
+
+function overlapReport() {
+  const out = { overlaps: [], clipped: [] };
+  texts.forEach((a, i) => {
+    if (a.x0 < 8 || a.y0 < 8 || a.x1 > W - 8 || a.y1 > H - 8) out.clipped.push(a.s);
+    for (let j = i + 1; j < texts.length; j++) {
+      const b = texts[j];
+      if (a.x0 < b.x1 - 1 && b.x0 < a.x1 - 1 && a.y0 < b.y1 - 2 && b.y0 < a.y1 - 2) out.overlaps.push(`${a.s}  <>  ${b.s}`);
+    }
+  });
+  return out;
+}
+
+// ---------------------------------------------------------------- shared pieces of the screen
+function paper() {
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = PAPER;
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(98, 88, 72, 0.25)";
+  for (let y = 20; y < H; y += 24) {
+    for (let x = 20; x < W; x += 24) {
+      ctx.beginPath();
+      ctx.arc(x, y, 1.05, 0, 6.2832);
+      ctx.fill();
+    }
+  }
+  ctx.globalCompositeOperation = "multiply";      // strokes that cross darken, like ink on paper
+}
+
+function screen(active) {
+  box(18, 16, 1364, 846, { skew: 3, width: 2.4 });
+  line(20, 92, 1380, 93);                         // under the header
+  line(20, 146, 1380, 145);                       // under the controls
+  write(40, 61, "Car-less + far from a supermarket", { size: 30, angle: -0.5, heavy: true });
+  scribble(44, 79, 400, { h: 5, alpha: 0.6 });
+
+  box(1012, 34, 152, 42, { skew: 1.5 });          // version switch
+  line(1088, 36, 1088, 75, { passes: 1, over: 1 });
+  hatch(active === 1 ? 1015 : 1091, 37, 70, 36, { gap: 7, alpha: 0.32 });
+  write(1050, 63, "V1", { size: 22, align: "center", angle: 0, heavy: active === 1 });
+  write(1126, 63, "V2", { size: 22, align: "center", angle: 0, heavy: active === 2 });
+  box(1184, 34, 170, 42, { skew: 1.5 });
+  write(1269, 63, "Present", { size: 22, align: "center", angle: 0 });
+}
+
+function panelLabel(x, y, letter, name, color = INK) {
+  loop(x, y - 8, 15, 14, { width: 2.1, color });
+  write(x, y, letter, { size: 23, align: "center", angle: 0, color, heavy: true });
+  return x + 24 + write(x + 24, y, name, { size: 23, angle: -0.5, color });
+}
+
+function titleScribble(x, y, w) {                 // the takeaway title of a view: two heavier lines
+  scribble(x, y, w, { h: 7, width: 2.4, alpha: 0.85 });
+  scribble(x, y + 22, w * rr(0.55, 0.7), { h: 7, width: 2.4, alpha: 0.85 });
+}
+
+// View A: a handful of state rows. Each has a name, a loose strip of county dots and a heavy tick.
+function stateRows(o) {
+  line(o.s0 - 6, o.yTop, o.s1 + 8, o.yTop + rr(-1.5, 1.5), { width: 1.8 });
+  ["0", "1", "2", "5", "10", "20", "40"].forEach((t, i) => {
+    const tx = o.s0 + ((o.s1 - o.s0) * i) / 6;
+    line(tx, o.yTop - 5, tx + rr(-1, 1), o.yTop + 5, { passes: 1, width: 1.6, over: 1 });
+    write(tx, o.yTop - 10, t, { size: 19, align: "center", angle: rr(-2, 2) });
+  });
+  write(o.s0 - 14, o.yTop - 8, o.label ?? "% households", { size: 19, align: "right", angle: -0.6 });
+  const rows = [];
+  for (let r = 0; r < o.n; r++) {
+    const cy = o.yTop + 26 + r * o.gap + rr(-2.5, 2.5);
+    const c = 0.5 - r * 0.027 + rr(-0.02, 0.02);            // rows are sorted, so the tick drifts left
+    const on = r === o.picked;
+    if (on) hatch(o.s0 - 100, cy - o.gap * 0.42, o.s1 - o.s0 + 106, o.gap * 0.84, { gap: 9, alpha: 0.2 });
+    const lw = rr(42, 80);
+    scribble(o.s0 - 16 - lw, cy + 1, lw, { h: 5, width: on ? 2.2 : 1.6, alpha: on ? 0.95 : 0.7 });
+    const count = Math.round(rr(7, 12));
+    for (let k = 0; k < count; k++) {
+      const stray = rand() < 0.08 ? rr(0.15, 0.38) : 0;
+      const u = Math.min(0.97, Math.max(0.03, c + gauss() * 0.085 + stray));
+      dot(o.s0 + (o.s1 - o.s0) * u, cy + gauss() * 3.2, on ? rr(3.1, 3.9) : rr(2.2, 3), { alpha: on ? 0.95 : 0.42 });
+    }
+    const tx = o.s0 + (o.s1 - o.s0) * c;
+    line(tx + rr(-1, 1), cy - 10, tx + rr(-1, 1), cy + 10, { width: 3.4, over: 2, amp: 0.3 });
+    if (o.valueX) scribble(o.valueX, cy + 1, rr(20, 28), { h: 4, alpha: 0.65 });
+    if (o.bars) swipe(o.bars.x, cy + 1, o.bars.len[r]);
+    rows.push({ cy, tx });
+  }
+  return rows;
+}
+
+// View B: axes and a clumpy cloud that fans out to the right. Returns a function from (u, v) to pixels.
+function scatter(o) {
+  const at = (u, v) => [o.x + o.w * u, o.y + o.h * (1 - v)];
+  line(o.x, o.y + o.h + 5, o.x + rr(-2, 2), o.y - 8, { width: 2.2 });
+  line(o.x - 5, o.y + o.h, o.x + o.w + 8, o.y + o.h + rr(-2, 2), { width: 2.2 });
+  for (let i = 1; i <= 4; i++) {
+    line(o.x - 5, o.y + o.h * (1 - i / 4.3), o.x + 4, o.y + o.h * (1 - i / 4.3) + rr(-1, 1), { passes: 1, over: 1, width: 1.6 });
+    line(o.x + (o.w * i) / 4.2, o.y + o.h - 4, o.x + (o.w * i) / 4.2 + rr(-1, 1), o.y + o.h + 5, { passes: 1, over: 1, width: 1.6 });
+  }
+  const clumps = [[0.1, 0.07, 9], [0.2, 0.1, 12], [0.31, 0.12, 13], [0.43, 0.16, 14], [0.55, 0.19, 15],
+                  [0.67, 0.22, 14], [0.78, 0.25, 13], [0.88, 0.3, 12], [0.93, 0.18, 8]];
+  for (const [cu, cv, count] of clumps) {
+    for (let k = 0; k < count * (o.density ?? 1); k++) {
+      const u = Math.min(0.99, Math.max(0.03, cu + gauss() * 0.045));
+      const v = Math.min(0.48, Math.max(0.025, cv + gauss() * (0.03 + cu * 0.07)));
+      dot(...at(u, v), rr(2.2, 3), { alpha: 0.42 });
+    }
+  }
+  return at;
+}
+
+function listRows(x, y, w, rows, cols, o = {}) {  // scribbled table: header (optional), rule, rows
+  if (o.head ?? true) cols.forEach(([cx, cw]) => scribble(x + w * cx, y, w * cw, { h: 5, width: 2, alpha: 0.85 }));
+  line(x - 2, y + 11, x + w + 2, y + 11 + rr(-1.5, 1.5), { passes: 1, width: 1.6 });
+  for (let r = 0; r < rows; r++) {
+    cols.forEach(([cx, cw]) => scribble(x + w * cx, y + 30 + r * (o.gap ?? 24), w * cw * rr(0.6, 1), { h: 4, alpha: 0.6 }));
+  }
+}
+
+function footer(x) {
+  scribble(40, 844, x - 56, { h: 4, alpha: 0.55 });
+  write(x, 850, "source + data year (stays in screenshots)", { size: 20, angle: 0.3 });
+  write(1362, 850, "placeholder marks only, no data plotted", { size: 20, align: "right", angle: -0.3 });
+}
+
+// ---------------------------------------------------------------- sketch 1 (Step 4)
+function sketchV1() {
+  screen(1);
+  box(40, 102, 190, 34, { skew: 1.5 });
+  write(52, 126, "find a county ...", { size: 20, alpha: 0.75, angle: 0 });
+  box(246, 102, 170, 34, { skew: 1.5 });
+  write(258, 126, "sort states by  v", { size: 20, alpha: 0.75, angle: 0 });
+  box(432, 102, 150, 34, { skew: 1.5 });
+  write(444, 126, "clear selection", { size: 20, alpha: 0.75, angle: 0 });
+  write(740, 129, "Present = hide this row (clean slide)", { size: 23, angle: -0.8 });
+  arrow(1118, 118, 1226, 83, { bend: 0.28 });
+
+  // View A
+  box(34, 158, 566, 660, { skew: 3 });
+  panelLabel(62, 198, "A", "states");
+  titleScribble(196, 188, 360);
+  const rows = stateRows({ s0: 166, s1: 400, yTop: 268, n: 11, gap: 34, picked: 3 });
+  for (let i = 0; i < 3; i++) dot(290 + rr(-1, 1), 658 + i * 9, 1.9, { alpha: 0.8 });
+  write(306, 682, "... 51 states (50 + DC)", { size: 23, angle: -1 });
+
+  tag(434, 436, 1);
+  note(454, 444, ["click a row:"], { tilt: -1.2 });
+  note(422, 473, ["its counties go", "dark here AND", "in view B"], { tilt: -1.2 });
+  arrow(486, 414, 410, rows[3].cy + 1, { bend: 0.3 });
+
+  note(60, 734, ["sorted by state rate", "tick = whole state", "dots = its counties"], { tilt: 1 });
+  arrow(150, 706, rows[10].tx - 2, rows[10].cy + 14, { bend: -0.18 });
+
+  // View B
+  box(616, 158, 750, 660, { skew: 3 });
+  panelLabel(644, 198, "B", "counties");
+  titleScribble(820, 188, 250);
+  write(1132, 204, "title = the takeaway", { size: 23, angle: -1.5 });
+  arrow(1126, 197, 1082, 190, { bend: 0.2 });
+
+  const plot = { x: 690, y: 268, w: 420, h: 312 };
+  write(660, 252, "y: % households with no car AND far", { size: 20, angle: -0.4 });
+  const at = scatter(plot);
+  for (const [u, v] of [[0.63, 0.8], [0.74, 0.91], [0.85, 0.73], [0.93, 0.86], [0.9, 0.66]]) dot(...at(u, v), 3.4, { alpha: 0.92 });
+  dashBox(plot.x + plot.w * 0.58, plot.y + 6, plot.w * 0.41, plot.h * 0.37);
+  write(1110, 607, "x: % residents beyond the distance", { size: 20, align: "right", angle: 0.4 });
+
+  note(732, 302, ["a few outliers will", "squash this axis.", "sqrt? clamp? decide", "after real data"], { size: 22, tilt: -1 });
+  arrow(726, 324, 697, 292, { bend: -0.25 });
+
+  tag(1146, 434, 2);
+  note(1166, 442, ["drag a box in B:"], { tilt: 1.2 });
+  note(1140, 471, ["same counties light", "up in A + fill", "the table"], { tilt: 1.2 });
+  arrow(1196, 414, 1112, 356, { bend: 0.25 });
+  arrow(1240, 540, 1204, 668, { bend: -0.2 });
+
+  write(640, 660, "table: counties in my selection", { size: 20, angle: -0.4 });
+  listRows(640, 690, 700, 3, [[0, 0.24], [0.42, 0.13], [0.62, 0.11], [0.82, 0.14]]);
+
+  footer(290);
+}
+
+// ---------------------------------------------------------------- sketch 2 (Step 7)
+function sketchV2() {
+  screen(2);
+  box(40, 102, 144, 34, { skew: 1.5 });
+  write(50, 126, "find county ...", { size: 20, alpha: 0.75, angle: 0 });
+  box(194, 102, 148, 34, { skew: 1.5 });
+  write(205, 126, "sort states  v", { size: 20, alpha: 0.75, angle: 0 });
+
+  // new in red: distance switch and list length
+  box(354, 102, 296, 34, { skew: 1.5, color: RED, width: 2.4 });
+  hatch(430, 104, 72, 30, { gap: 7, alpha: 0.4, color: RED });
+  ["½ mi", "1 mi", "10 mi", "20 mi"].forEach((t, i) => {
+    if (i) line(354 + i * 74, 104, 354 + i * 74, 135, { passes: 1, over: 1, color: RED });
+    write(391 + i * 74, 126, t, { size: 20, align: "center", angle: 0, color: RED, heavy: i === 1 });
+  });
+  line(676, 119, 824, 120, { color: RED, width: 2.6 });
+  dot(722, 119, 7, { color: RED, alpha: 0.9 });
+  write(838, 126, "list length n", { size: 20, color: RED, angle: 0 });
+  write(1020, 130, "NEW: both redraw all 3 views", { size: 23, color: RED, angle: -0.8 });
+  arrow(1012, 121, 960, 119, { bend: 0.15, color: RED });
+
+  // View A: kept, plus a column of count bars
+  box(30, 158, 470, 660, { skew: 3 });
+  const endA = panelLabel(56, 198, "A", "states");
+  write(endA + 8, 198, "(kept)", { size: 20, angle: 0 });
+  titleScribble(250, 188, 220);
+  const lens = [22, 46, 58, 70, 64, 96, 40, 104, 30, 74, 52];
+  const rows = stateRows({ s0: 142, s1: 322, yTop: 268, n: 11, gap: 34, picked: -1, valueX: 332, bars: { x: 374, len: lens }, label: "% hh" });
+  write(372, 258, "# households", { size: 20, color: RED, angle: -0.6 });
+  line(371, 282, 372, rows[10].cy + 14, { passes: 1, color: RED, width: 1.8, alpha: 0.8 });
+  for (let i = 0; i < 3; i++) dot(62 + rr(-1, 1), 660 + i * 9, 1.9, { alpha: 0.8 });
+  write(76, 684, "... 51 states (50 + DC)", { size: 23, angle: -1 });
+  note(54, 752, ["rows, dots, tick:", "same as V1"], { size: 21, tilt: 1 });
+
+  tag(264, 722, 1, RED);
+  note(284, 730, ["NEW: bar = number"], { color: RED, tilt: -1 });
+  note(256, 759, ["of households, in", "its own column"], { color: RED, tilt: -1 });
+  arrow(392, 702, 428, rows[10].cy + 13, { bend: 0.2, color: RED });
+
+  // View B: kept, circles sized by households
+  box(514, 158, 476, 660, { skew: 3 });
+  const endB = panelLabel(540, 198, "B", "counties");
+  write(endB + 8, 198, "(kept)", { size: 20, angle: 0 });
+  titleScribble(742, 188, 220);
+  const plot = { x: 566, y: 268, w: 400, h: 346, density: 0.8 };
+  write(540, 252, "y: % hh with no car AND far", { size: 20, angle: -0.4 });
+  const at = scatter(plot);
+  const big = [[0.13, 0.17, 18], [0.25, 0.11, 12], [0.31, 0.25, 15], [0.41, 0.19, 10], [0.48, 0.33, 12], [0.58, 0.27, 8]];
+  for (const [u, v, r] of big) {
+    const [px, py] = at(u, v);
+    ctx.globalAlpha = 0.16;
+    ctx.fillStyle = RED;
+    ctx.beginPath();
+    ctx.ellipse(px, py, r, r * 0.96, 0, 0, 6.2832);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    loop(px, py, r, r, { color: RED, width: 2.7, alpha: 0.85 });
+  }
+  write(566, 642, "x: % residents beyond distance", { size: 20, angle: 0.4 });
+
+  tag(590, 300, 2, RED);
+  note(610, 308, ["NEW: circle area ="], { color: RED, tilt: -1 });
+  note(584, 337, ["households affected"], { color: RED, tilt: -1 });
+  arrow(650, 354, at(0.13, 0.17)[0] + 6, at(0.13, 0.17)[1] - 24, { bend: -0.12, color: RED });
+
+  dashBox(plot.x + plot.w * 0.64, plot.y + plot.h * 0.46, plot.w * 0.34, plot.h * 0.3);
+  tag(548, 704, 4);
+  note(568, 712, ["brush still works:"], { tilt: 1 });
+  note(540, 741, ["my own set shows up", "as a diamond in C"], { tilt: 1 });
+  arrow(790, 716, plot.x + plot.w * 0.82, plot.y + plot.h * 0.76 + 8, { bend: 0.2 });
+
+  // View C: new
+  box(1004, 158, 366, 660, { skew: 3 });
+  const endC = panelLabel(1030, 198, "C", "coverage", RED);
+  write(endC + 8, 198, "(NEW)", { size: 20, color: RED, angle: -2, heavy: true });
+  titleScribble(1216, 188, 136);
+  const c = { x: 1060, y: 268, w: 286, h: 186 };
+  write(1022, 252, "y: % of affected hh covered", { size: 20, angle: -0.4 });
+  line(c.x, c.y + c.h + 5, c.x + rr(-2, 2), c.y - 8, { width: 2.2 });
+  line(c.x - 5, c.y + c.h, c.x + c.w + 8, c.y + c.h + rr(-2, 2), { width: 2.2 });
+  const bez = (p, t) => [0, 1].map((k) => (1 - t) ** 3 * p[0][k] + 3 * (1 - t) ** 2 * t * p[1][k] + 3 * (1 - t) * t * t * p[2][k] + t ** 3 * p[3][k]);
+  const byCount = [[c.x, c.y + c.h], [c.x + 22, c.y + 96], [c.x + 130, c.y + 44], [c.x + c.w, c.y + 24]];
+  const byRate = [[c.x, c.y + c.h], [c.x + 90, c.y + c.h - 12], [c.x + 190, c.y + c.h - 34], [c.x + c.w, c.y + c.h - 58]];
+  for (const p of [byCount, byRate]) {
+    const pts = [];
+    for (let i = 0; i <= 12; i++) pts.push(bez(p, i / 12).map((q) => q + (i && i < 12 ? gauss() * 0.9 : 0)));
+    ink(pts, { color: RED, width: 3.2, alpha: 0.85 });
+    ink(pts.map(([px, py]) => [px + gauss() * 0.9, py + gauss() * 0.9]), { color: RED, width: 2, alpha: 0.35 });
+  }
+  write(c.x + c.w - 4, c.y + 68, "by count", { size: 20, align: "right", color: RED, angle: -4 });
+  write(c.x + c.w - 4, c.y + c.h - 14, "by rate", { size: 20, align: "right", color: RED, angle: -3 });
+  write(c.x + c.w, c.y + c.h + 28, "x: counties targeted (n)", { size: 20, align: "right", angle: 0.4 });
+
+  const tn = 0.3, hx = bez(byCount, tn)[0];           // the list-length handle
+  const tr = 0.262;
+  line(hx, c.y + c.h + 3, hx + 1, bez(byCount, tn)[1] - 4, { color: RED, width: 2, passes: 1 });
+  dot(hx, bez(byCount, tn)[1], 5.5, { color: RED });
+  dot(hx, bez(byRate, tr)[1], 5.5, { color: RED });
+  const [dx, dy] = [c.x + 124, c.y + 104];
+  [[0, -8, 8, 0], [8, 0, 0, 8], [0, 8, -8, 0], [-8, 0, 0, -8]].forEach(([a, b, e, f]) =>
+    line(dx + a, dy + b, dx + e, dy + f, { passes: 1, over: 1.5, jit: 0.6, width: 2 }));
+  write(dx + 14, dy + 6, "my brushed set", { size: 19, angle: -1 });
+
+  tag(1028, 524, 3, RED);
+  note(1048, 532, ["NEW: drag n."], { color: RED, tilt: -1 });
+  note(1022, 561, ["top-n by count / by rate", "get 2 colours in A + B"], { color: RED, tilt: -1 });
+  arrow(1090, 506, hx - 5, c.y + c.h + 9, { bend: -0.2, color: RED });
+
+  write(1022, 652, "top 5 by count", { size: 20, angle: -0.5 });
+  listRows(1022, 652, 326, 2, [[0, 0.42], [0.62, 0.14], [0.84, 0.14]], { gap: 22, head: false });
+  write(1022, 742, "top 5 by rate", { size: 20, angle: -0.5 });
+  listRows(1022, 742, 326, 2, [[0, 0.42], [0.62, 0.14], [0.84, 0.14]], { gap: 22, head: false });
+
+  footer(256);
+  write(650, 850, "red pen = new in V2", { size: 20, color: RED, angle: -0.6 });
+}
+
+// ---------------------------------------------------------------- go
+paper();
+if (VERSION === 1) sketchV1(); else sketchV2();
+window.SKETCH = { done: true, version: VERSION, font: HAND_NAME, ...overlapReport() };
+</script>
+</body>
+</html>
