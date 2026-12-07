@@ -1,0 +1,68 @@
+{
+  "title": "Car-less and far from a supermarket",
+  "source": "USDA Economic Research Service, Food Access Research Atlas (2019 release, Large Retailer Access Map), county roll-up from the CORGIS Food Access dataset v3.0.0.",
+  "vintage": "2019 store directory, 2010 Census population and housing units, 2014-18 ACS vehicle availability.",
+  "thresholds": {
+    "half": "1/2 mile",
+    "1": "1 mile",
+    "10": "10 miles",
+    "20": "20 miles"
+  },
+  "counties": 3142,
+  "national": {
+    "households": 116716292,
+    "population": 308745538,
+    "by_threshold": {
+      "half": {
+        "no_vehicle_far_households": 4722832,
+        "rate_pct": 4.05,
+        "rate_pct_3dp": 4.046,
+        "people_far": 215175065,
+        "pop_share_far_pct": 69.69,
+        "counties_with_zero": 10
+      },
+      "1": {
+        "no_vehicle_far_households": 2080499,
+        "rate_pct": 1.78,
+        "rate_pct_3dp": 1.783,
+        "people_far": 122826152,
+        "pop_share_far_pct": 39.78,
+        "counties_with_zero": 19
+      },
+      "10": {
+        "no_vehicle_far_households": 97425,
+        "rate_pct": 0.08,
+        "rate_pct_3dp": 0.083,
+        "people_far": 5144697,
+        "pop_share_far_pct": 1.67,
+        "counties_with_zero": 713
+      },
+      "20": {
+        "no_vehicle_far_households": 16213,
+        "rate_pct": 0.01,
+        "rate_pct_3dp": 0.014,
+        "people_far": 542118,
+        "pop_share_far_pct": 0.18,
+        "counties_with_zero": 2642
+      }
+    }
+  },
+  "distance_vs_no_vehicle": {
+    "half": {
+      "pearson_r": 0.21,
+      "spearman_rho": 0.3
+    },
+    "1": {
+      "pearson_r": 0.4,
+      "spearman_rho": 0.61
+    },
+    "10": {
+      "pearson_r": 0.47,
+      "spearman_rho": 0.89
+    },
+    "20": {
+      "pearson_r": 0.45,
+      "spearman_rho": 0.82
+    }
+  }
+}
